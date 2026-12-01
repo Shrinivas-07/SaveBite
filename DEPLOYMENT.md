@@ -19,11 +19,10 @@ SaveBite/
 ### A. Deploy Frontend on Vercel (Recommended)
 1. Push your repository to GitHub.
 2. Go to [Vercel](https://vercel.com) and click **"Add New Project"**.
-3. Select your repository. Vercel will automatically read `vercel.json`:
-   - **Root Directory:** `./`
-   - **Build Command:** `cd frontend && npm install && npm run build`
-   - **Output Directory:** `frontend/dist`
-4. Set Environment Variable:
+3. Select your repository and choose either configuration:
+   - **Option 1 (Subfolder Root - Recommended):** Set **Root Directory** to `frontend`. Vercel will automatically use `frontend/vercel.json` (`Framework: Vite`, `Build Command: npm run build`, `Output Directory: dist`). Leave manual Build/Output overrides turned **OFF**.
+   - **Option 2 (Repo Root):** Leave **Root Directory** as `./`. Vercel will use the root `vercel.json` (`Build Command: npm run build`, `Output Directory: frontend/dist`).
+4. Set Environment Variable (if connecting to a deployed backend):
    - `VITE_API_URL`: Your deployed backend URL (e.g., `https://savebite-backend.onrender.com`)
 5. Click **Deploy**!
 
