@@ -1,75 +1,86 @@
-# SaveBite — Dynamic Surplus & Expiry Food Marketplace
+# SaveBite — 24/7 Dynamic Expiry & Surplus Food Marketplace
 > **University Innovation Program Prototype & Seed Grant Submission**  
 > *Hyperlocal Circular Economy Platform for Shobhit University (Modipuram, Meerut) and Delhi University (North & South Campuses).*
 
 ---
 
-## 🌟 The Core Problem & Indian Opportunity
-In India, thousands of bakeries, cafes, gourmet confectioneries, and quick-commerce dark stores (Blinkit, Zepto, Instamart) discard crores worth of fresh, high-quality food and packaged goods every single night at 10:00 PM simply because they cannot be sold at full price the following morning.
+## 🏗️ Structured Architecture (Frontend / Backend Monorepo)
 
-Concurrently, millions of college hostel students struggle with daily living costs and monotonous mess food.
-
-**SaveBite bridges this gap:**
-1. **Zero Menu Friction (The Surprise Bag):** Merchants don't spend 20 minutes listing individual SKUs. With 1 tap, they list "Surprise Bags" (Bakery, Gourmet Cafe, or Dark Store Groceries) at 50%–75% off.
-2. **Dynamic Markdown Engine:** Algorithmic price decay lowers prices in real time as the closing hour approaches (e.g., 50% off at 8:00 PM $\rightarrow$ 65% off at 9:15 PM $\rightarrow$ 75% floor price at 9:45 PM).
-3. **Tamper-Proof QR Escrow Passes:** Students reserve their bag via UPI, receive an instant digital QR pass with a 4-digit verification PIN, and pick it up on foot (campus walk).
-4. **Verifiable ESG Impact:** Automatically calculates food diverted from landfills (kg), greenhouse gas emissions mitigated ($\text{kg CO}_2\text{e}$), and student pocket savings.
+```
+SaveBite/
+├── frontend/                   # Client Web Application
+│   ├── src/
+│   │   ├── components/         # StudentView, MerchantView, GrantView, ConsumerProfile
+│   │   ├── context/            # Global AppContext & offline/online state synchronization
+│   │   ├── services/           # REST API client (/api/products, /api/orders, /api/esg)
+│   │   ├── data/               # Campus coordinates, seed data & presets
+│   │   └── utils/              # Dynamic price decay & ESG calculation formulas
+│   ├── vite.config.js          # Vite config with backend proxy
+│   ├── tailwind.config.js      # Custom theme & pulse animations
+│   ├── package.json            # Frontend dependencies
+│   └── Dockerfile              # Production container build
+│
+├── backend/                    # Express REST API Server
+│   ├── src/
+│   │   ├── routes/             # Clean REST endpoints (/api/products, /api/orders, etc.)
+│   │   ├── data/               # Preloaded database store & FSSAI certified merchants
+│   │   ├── utils/              # Server-side dynamic pricing & ESG math
+│   │   └── server.js           # Express app with CORS & static dist fallback
+│   ├── package.json            # Backend dependencies (express, cors)
+│   └── Dockerfile              # Backend container build
+│
+├── vercel.json                 # 1-Click Vercel deployment configuration
+├── render.yaml                 # 1-Click Render.com deployment blueprint
+├── docker-compose.yml          # Containerized local or cloud orchestration
+├── DEPLOYMENT.md               # Complete Cloud & Local Deployment Guide
+├── SaveBite_Minor_Project_Report.pdf # University Minor Project Report
+├── generate_report_pdf.py      # PDF report generator script
+└── package.json                # Root monorepo manager
+```
 
 ---
 
-## 🚀 Quick Start (Running Locally)
+## 🌟 Core Features
 
-To launch the development server:
+1. **24/7 Near-Expiry Groceries & Staples:**
+   - Any grocery store, supermarket, or quick-commerce dark store (Blinkit/Zepto/Instamart hubs) can list products anytime during the day.
+   - **Prominently Highlighted Expiry Date:** Urgency badges (🔴 *Expires in 2 days (Oct 29)*, 🟡 *Best Before 30 Oct*, 🟢 *Fresh Bake 24h Window*).
+   - **Manufacture Date (MFG):** Clearly displayed on every card for food safety transparency.
+   - **"Peek Items" Breakdown:** Specific food names and quantities (e.g., *Amul Taaza Milk 1L*, *Epigamia Greek Yogurt*, *Britannia Whole Wheat Bread*).
 
+2. **Night Closing Rush Deals (Closing Hour Markdown):**
+   - Bakeries and evening student cafes liquidate their fresh daily bakes starting at 8:00 PM with dynamic algorithmic price decays until closing.
+
+3. **5 Pre-Loaded Consumer Profiles (Blinkit / Zomato Style):**
+   - **Aarav Sharma** (`aarav.sharma@shobhit.edu.in`) — *B.Tech CSE, Shastri Boys Hostel, Shobhit Univ*
+   - **Priya Patel** (`priya.patel@fms.du.ac.in`) — *MBA, Hudson Lane, DU North Campus*
+   - **Rohan Mehta** (`rohan.mehta@shobhit.edu.in`) — *Biotech, Dayanand Hostel, Shobhit Univ*
+   - **Ananya Iyer** (`ananya.iyer@svc.du.ac.in`) — *Economics Hons, Satya Niketan, DU South Campus*
+   - **Vikram Singh** (`vikram.singh@shobhit.edu.in`) — *Ph.D Scholar, Staff Quarters, Shobhit Univ*
+   - **Features:** Complete Order History with itemized contents, dynamic QR pass viewer, hostel address, student ID badge, and live savings counter.
+
+4. **5 Pre-Loaded Merchant Profiles (Trial Demo Business Switcher):**
+   - **Shobhit Central Food Court & Baker's Corner** (`shobhit.bakery@savebite.in`)
+   - **Modipuram Sweets & Artisan Bakehouse** (`modipuram.sweets@savebite.in`)
+   - **QuickBlink Dark Store #04 (Modipuram)** (`quickblink.modipuram@savebite.in`)
+   - **Highway Cafe & Deli Lounge (NH-58)** (`highway.cafe@savebite.in`)
+   - **The Oven Heritage Patisserie** (`theoven.meerut@savebite.in`)
+   - **Features:** Scoped multi-tenant routing, counter PIN/QR verification station, and 82% net payout tracking.
+
+---
+
+## 🚀 Quick Run Instructions
+
+### Start Frontend (Port 3000):
 ```bash
-# Install dependencies (already installed)
-npm install
-
-# Start Vite dev server
+cd frontend
 npm run dev
 ```
 
-Open your browser at **`http://localhost:3000`** (or the port shown in terminal).
+### Start Backend (Port 5000):
+```bash
+cd backend
+npm run dev
+```
 
----
-
-## 🧭 Live Demo Guide for Innovation Grant Judges
-
-When presenting to university evaluators, you can walk them through all 3 interactive roles:
-
-### 1. The Dynamic Pricing Engine Simulator (Top Bar)
-* Grant presentations typically occur during daytime, whereas surplus food liquidations happen between 8:00 PM and 10:30 PM.
-* Use the **Dynamic Clock Bar** at the top:
-  * Click **"8:00 PM"** $\rightarrow$ Notice baseline 50% discount.
-  * Click **"9:30 PM"** $\rightarrow$ Watch prices drop dynamically to 68% off with live decay curves!
-  * Click **"Auto Decay Live"** $\rightarrow$ Plays an automated time-warp simulation every 3 seconds.
-
-### 2. Student Marketplace Experience
-* Switch between **Shobhit University, Modipuram (Meerut)** and **Delhi University (North / South Campuses)** using the top campus selector.
-* Toggle between **Grid View** and the interactive **Campus Map** (powered by Leaflet).
-* Click **"Reserve & Rescue Bag"** on any item $\rightarrow$ Select UPI or Cash at counter $\rightarrow$ Watch celebration confetti!
-* View the **Digital Pickup Pass** with live QR code, 4-digit cashier PIN, and countdown timer.
-* Click **"Simulate Merchant Scan & Complete"** shortcut to demonstrate seamless order fulfillment.
-
-### 3. Merchant Partner Portal
-* Switch to the **Merchant Portal** tab.
-* Click **"Post Tonight's Surplus Bag"** to demonstrate the 10-second listing flow using preset templates (*Artisan Bakery*, *Cafe Cold-Grab*, *Dark-Store Liquidation*).
-* Test the **Pickup Verification Station** by entering any student's 4-digit PIN (e.g. `8421`) or clicking **"1-Click Verify"**.
-* View real-time salvaged revenue counters turning waste into profit.
-
-### 4. University Grant & ESG Telemetry Dashboard
-* Switch to the **Innovation Grant ESG** tab.
-* Shows real-world metrics based on UNEP/IPCC benchmarks:
-  * $\text{kg CO}_2\text{e} = \text{kg Food Rescued} \times 2.5$
-  * Water footprint saved
-  * Student money retained
-* Displays the ₹25 Lakh University Seed Grant utilization roadmap (IoT Smart Campus Lockers, Merchant Onboarding, FSSAI compliance).
-
----
-
-## 🛠️ Technology Stack
-* **Frontend:** React 18, Vite 5, Tailwind CSS
-* **Icons & UI:** Lucide React, Canvas Confetti
-* **Maps:** Leaflet & OpenStreetMap (zero external API keys needed)
-* **Digital Escrow Pass:** QRCode generation engine
-* **State & Architecture:** React Context API with dynamic time-decay pricing engine and ESG aggregator
+For complete deployment details on **Vercel**, **Render**, **Railway**, and **Docker**, see [DEPLOYMENT.md](./DEPLOYMENT.md).

@@ -1,25 +1,27 @@
 {
-  "name": "savebite",
+  "name": "savebite-monorepo",
   "version": "1.0.0",
-  "description": "SaveBite - Dynamic Surplus & Expiry Marketplace for College Campuses",
-  "type": "module",
+  "description": "SaveBite - 24/7 Expiry & Surplus Marketplace (Monorepo)",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
   },
-  "dependencies": {
-    "canvas-confetti": "^1.9.4",
-    "lucide-react": "^1.16.0",
-    "qrcode": "^1.5.4",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "vite": "^5.4.11"
-  }
+  "keywords": [
+    "savebite",
+    "food-waste",
+    "circular-economy",
+    "react",
+    "vite",
+    "express"
+  ],
+  "author": "SaveBite Innovation Team"
 }
