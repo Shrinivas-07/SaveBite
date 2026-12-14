@@ -27,18 +27,12 @@ public class MainActivity extends BridgeActivity {
         if (this.bridge != null && this.bridge.getWebView() != null) {
             WebView webView = this.bridge.getWebView();
             webView.setBackgroundColor(slate950);
-            webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
             webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
             WebSettings settings = webView.getSettings();
             settings.setCacheMode(WebSettings.LOAD_DEFAULT);
             settings.setDomStorageEnabled(true);
             settings.setDatabaseEnabled(true);
-            settings.setSupportZoom(false);
-            settings.setBuiltInZoomControls(false);
-            settings.setDisplayZoomControls(false);
-            settings.setUseWideViewPort(true);
-            settings.setLoadWithOverviewMode(true);
         }
 
         // Handle Android hardware/gesture back button cleanly inside WebView history

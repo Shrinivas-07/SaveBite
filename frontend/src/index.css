@@ -4,16 +4,11 @@
 
 @layer base {
   html {
-    overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-300;
-    overflow-x: hidden;
-    overscroll-behavior-y: contain;
-    touch-action: manipulation;
     padding-top: env(safe-area-inset-top);
   }
 
