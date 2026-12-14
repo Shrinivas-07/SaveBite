@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import TimeSimulatorBar from './components/TimeSimulatorBar';
@@ -13,8 +13,7 @@ import SaveBiteLogo from './components/SaveBiteLogo';
 import { Leaf, Award } from 'lucide-react';
 
 function AppContent() {
-  const { currentRole, currentCampus } = useApp();
-  const [isOrdersDrawerOpen, setIsOrdersDrawerOpen] = useState(false);
+  const { currentRole, currentCampus, isOrdersDrawerOpen, setIsOrdersDrawerOpen } = useApp();
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 pb-20 md:pb-0 overflow-x-clip">

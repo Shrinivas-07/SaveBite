@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { DEMO_CONSUMERS } from '../../data/mockData';
 import { formatINR } from '../../utils/pricingEngine';
@@ -20,16 +20,19 @@ export default function ConsumerProfileModal() {
     loginConsumer,
     isConsumerProfileOpen,
     setIsConsumerProfileOpen,
+    consumerProfileTab: activeTab,
+    setConsumerProfileTab: setActiveTab,
     consumerOrders,
     setActivePickupPass
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState('orders'); // 'orders' | 'profile' | 'switch'
-
   if (!isConsumerProfileOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+    <div
+      onClick={(e) => { if (e.target === e.currentTarget) setIsConsumerProfileOpen(false); }}
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in"
+    >
       <div className="relative w-full max-w-2xl bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
 
         {/* Top Profile Header */}
@@ -235,7 +238,6 @@ export default function ConsumerProfileModal() {
                         <button
                           onClick={() => {
                             setActivePickupPass(order);
-                            setIsConsumerProfileOpen(false);
                           }}
                           className="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
                         >
@@ -308,7 +310,6 @@ export default function ConsumerProfileModal() {
                     key={c.id}
                     onClick={() => {
                       loginConsumer(c.id);
-                      setActiveTab('orders');
                     }}
                     className={`w-full p-3.5 rounded-2xl border text-left transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
                       isSelected

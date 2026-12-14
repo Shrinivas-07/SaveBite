@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useApp } from '../../context/AppContext';
 import BagCard from './BagCard';
 import CampusMapView from './CampusMapView';
@@ -30,10 +30,10 @@ export default function StudentMarketplace() {
     marketModeFilter,
     setMarketModeFilter,
     currentConsumer,
-    setIsConsumerProfileOpen
+    setIsConsumerProfileOpen,
+    marketViewMode: viewMode,
+    setMarketViewMode: setViewMode
   } = useApp();
-
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'map'
 
   const categories = [
     'All',
