@@ -1,11 +1,11 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { 
-  CAMPUSES, 
-  DEMO_CONSUMERS, 
-  DEMO_MERCHANTS, 
-  INITIAL_BAGS, 
-  INITIAL_ORDERS, 
-  GRANT_METRICS 
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import {
+  CAMPUSES,
+  DEMO_CONSUMERS,
+  DEMO_MERCHANTS,
+  INITIAL_BAGS,
+  INITIAL_ORDERS,
+  GRANT_METRICS
 } from '../data/mockData';
 import { calculateDynamicPrice } from '../utils/pricingEngine';
 import { aggregateEsgMetrics } from '../utils/esgCalculator';
@@ -14,37 +14,305 @@ import confetti from 'canvas-confetti';
 
 const AppContext = createContext();
 
+const ROOT_NAV_SNAPSHOT = {
+  role: 'student',
+  marketView: 'grid',
+  campusDropdown: false,
+  ordersDrawer: false,
+  consumerProfile: false,
+  consumerProfileTab: 'orders',
+  merchantLogin: false,
+  createBagModal: false,
+  selectedBagId: null,
+  pickupPassId: null,
+  merchantTab: 'inventory'
+};
+
+function shallowEqualNav(a, b) {
+  const keys = Object.keys(ROOT_NAV_SNAPSHOT);
+  for (const k of keys) {
+    if (a[k] !== b[k]) return false;
+  }
+  return true;
+}
+
 export function AppProvider({ children }) {
-  // Navigation & Campus state
+  // Campus & Simulation state
   const [currentCampusId, setCurrentCampusId] = useState('shobhit-meerut');
-  const [currentRole, setCurrentRole] = useState('student'); // 'student' | 'merchant' | 'grant'
   const [simulatedTime, setSimulatedTime] = useState('21:35');
   const [isPlayingSimulation, setIsPlayingSimulation] = useState(false);
 
+  // Unified Step-by-Step Navigation State (synced with browser/WebView history)
+  const [navState, setNavState] = useState(ROOT_NAV_SNAPSHOT);
+  const navRef = useRef(ROOT_NAV_SNAPSHOT);
+  const sbIndexRef = useRef(0);
+
   // Authentication State
-  const [currentConsumer, setCurrentConsumer] = useState(DEMO_CONSUMERS[0]); // Aarav Sharma
-  const [currentMerchant, setCurrentMerchant] = useState(DEMO_MERCHANTS[0]); // Shobhit Food Court
+  const [currentConsumer, setCurrentConsumer] = useState(DEMO_CONSUMERS[0]);
+  const [currentMerchant, setCurrentMerchant] = useState(DEMO_MERCHANTS[0]);
   const [isMerchantLoggedIn, setIsMerchantLoggedIn] = useState(true);
 
-  // Modals visibility
-  const [isConsumerProfileOpen, setIsConsumerProfileOpen] = useState(false);
-  const [isConsumerLoginModalOpen, setIsConsumerLoginModalOpen] = useState(false);
-  const [isMerchantLoginModalOpen, setIsMerchantLoginModalOpen] = useState(false);
-  const [selectedBagForOrder, setSelectedBagForOrder] = useState(null);
-  const [activePickupPass, setActivePickupPass] = useState(null);
-
-  // Core Data State (Initialized with mock data, syncs with backend if online)
+  // Core Data State
   const [bags, setBags] = useState(INITIAL_BAGS);
   const [orders, setOrders] = useState(INITIAL_ORDERS);
+  const bagsRef = useRef(bags);
+  const ordersRef = useRef(orders);
+  bagsRef.current = bags;
+  ordersRef.current = orders;
+
   const [notification, setNotification] = useState(null);
+  const toastTimerRef = useRef(null);
 
   // Filter state
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [filterDietary, setFilterDietary] = useState('All');
-  const [marketModeFilter, setMarketModeFilter] = useState('ALL'); // 'ALL' | '24_7_EXPIRY_GROCERY' | 'NIGHT_SURPLUS_BAG'
+  const [marketModeFilter, setMarketModeFilter] = useState('ALL');
 
   const currentCampus = CAMPUSES.find(c => c.id === currentCampusId) || CAMPUSES[0];
+
+  // Toast notification helper (clears previous timer cleanly)
+  const showToast = useCallback((title, message, type = 'success', durationMs = 4500) => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    setNotification({ title, message, type, id: Date.now() });
+    toastTimerRef.current = setTimeout(() => {
+      setNotification(null);
+      toastTimerRef.current = null;
+    }, durationMs);
+  }, []);
+
+  const dismissToast = useCallback(() => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setNotification(null);
+  }, []);
+
+  // Push a forward navigation step into browser/WebView history
+  const pushNavSnapshot = useCallback((patch) => {
+    const next = { ...navRef.current, ...patch };
+    if (shallowEqualNav(navRef.current, next)) return;
+
+    sbIndexRef.current += 1;
+    navRef.current = next;
+    setNavState(next);
+    try {
+      window.history.pushState({ sbIndex: sbIndexRef.current, snapshot: next }, '');
+    } catch {
+      // Ignore history errors in restricted frames
+    }
+  }, []);
+
+  // Replace current history step without adding a back entry
+  const replaceNavSnapshot = useCallback((patch) => {
+    const next = { ...navRef.current, ...patch };
+    navRef.current = next;
+    setNavState(next);
+    try {
+      window.history.replaceState({ sbIndex: sbIndexRef.current, snapshot: next }, '');
+    } catch {
+      // Ignore history errors
+    }
+  }, []);
+
+  // Step backward 1 entry via history (or fallback to root/patch if already at sbIndex 0)
+  const goBackStep = useCallback((fallbackPatch = null) => {
+    if (sbIndexRef.current > 0) {
+      window.history.back();
+    } else if (fallbackPatch) {
+      replaceNavSnapshot(fallbackPatch);
+    }
+  }, [replaceNavSnapshot]);
+
+  // Initialize root history entry and handle hardware/browser Back (popstate) + Escape key + root exit prompt
+  useEffect(() => {
+    try {
+      const existing = window.history.state;
+      if (existing && typeof existing.sbIndex === 'number' && existing.snapshot) {
+        sbIndexRef.current = existing.sbIndex;
+        navRef.current = existing.snapshot;
+        setNavState(existing.snapshot);
+      } else {
+        window.history.replaceState({ sbIndex: 0, snapshot: ROOT_NAV_SNAPSHOT }, '');
+      }
+    } catch {
+      // Ignore
+    }
+
+    const handlePopState = (event) => {
+      const state = event.state;
+      if (state && typeof state.sbIndex === 'number' && state.snapshot) {
+        sbIndexRef.current = state.sbIndex;
+        navRef.current = state.snapshot;
+        setNavState(state.snapshot);
+      } else {
+        sbIndexRef.current = 0;
+        navRef.current = ROOT_NAV_SNAPSHOT;
+        setNavState(ROOT_NAV_SNAPSHOT);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Escape') return;
+      const cur = navRef.current;
+      if (
+        cur.campusDropdown ||
+        cur.createBagModal ||
+        cur.merchantLogin ||
+        cur.consumerProfile ||
+        cur.pickupPassId ||
+        cur.selectedBagId ||
+        cur.ordersDrawer
+      ) {
+        goBackStep({
+          campusDropdown: false,
+          createBagModal: false,
+          merchantLogin: false,
+          consumerProfile: false,
+          pickupPassId: null,
+          selectedBagId: null,
+          ordersDrawer: false
+        });
+      }
+    };
+
+    window.__savebiteHandleRootBack = () => {
+      showToast('Press Back Again to Exit', 'Tap back once more within 2 seconds to minimize SaveBite.', 'info', 2000);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('keydown', handleKeyDown);
+      delete window.__savebiteHandleRootBack;
+    };
+  }, [goBackStep, showToast]);
+
+  // Semantic Navigation Setters (preserve exact step-by-step history)
+  const setCurrentRole = useCallback((role) => {
+    if (navRef.current.role === role && !navRef.current.campusDropdown && !navRef.current.ordersDrawer && !navRef.current.consumerProfile && !navRef.current.merchantLogin && !navRef.current.createBagModal && !navRef.current.selectedBagId && !navRef.current.pickupPassId) {
+      return;
+    }
+    pushNavSnapshot({
+      role,
+      campusDropdown: false,
+      ordersDrawer: false,
+      consumerProfile: false,
+      merchantLogin: false,
+      createBagModal: false,
+      selectedBagId: null,
+      pickupPassId: null
+    });
+  }, [pushNavSnapshot]);
+
+  const setMarketViewMode = useCallback((mode) => {
+    if (mode === navRef.current.marketView) return;
+    if (mode === 'grid' && sbIndexRef.current > 0 && navRef.current.marketView === 'map') {
+      goBackStep({ marketView: 'grid' });
+    } else {
+      pushNavSnapshot({ marketView: mode, campusDropdown: false });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const setIsCampusDropdownOpen = useCallback((open) => {
+    if (open === navRef.current.campusDropdown) return;
+    if (open) {
+      pushNavSnapshot({ campusDropdown: true });
+    } else {
+      goBackStep({ campusDropdown: false });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const selectCampus = useCallback((campusId) => {
+    setCurrentCampusId(campusId);
+    if (navRef.current.campusDropdown) {
+      goBackStep({ campusDropdown: false });
+    }
+  }, [goBackStep]);
+
+  const setIsOrdersDrawerOpen = useCallback((open) => {
+    if (open === navRef.current.ordersDrawer) return;
+    if (open) {
+      pushNavSnapshot({ ordersDrawer: true, campusDropdown: false });
+    } else {
+      goBackStep({ ordersDrawer: false });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const setIsConsumerProfileOpen = useCallback((open) => {
+    if (open === navRef.current.consumerProfile) return;
+    if (open) {
+      pushNavSnapshot({ consumerProfile: true, consumerProfileTab: 'orders', campusDropdown: false });
+    } else {
+      goBackStep({ consumerProfile: false });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const setConsumerProfileTab = useCallback((tab) => {
+    if (tab === navRef.current.consumerProfileTab) return;
+    pushNavSnapshot({ consumerProfileTab: tab });
+  }, [pushNavSnapshot]);
+
+  const setIsMerchantLoginModalOpen = useCallback((open) => {
+    if (open === navRef.current.merchantLogin) return;
+    if (open) {
+      pushNavSnapshot({ merchantLogin: true, campusDropdown: false });
+    } else {
+      goBackStep({ merchantLogin: false });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const setIsCreateBagModalOpen = useCallback((open) => {
+    if (open === navRef.current.createBagModal) return;
+    if (open) {
+      pushNavSnapshot({ createBagModal: true, campusDropdown: false });
+    } else {
+      goBackStep({ createBagModal: false });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const setMerchantTab = useCallback((tab) => {
+    if (tab === navRef.current.merchantTab) return;
+    pushNavSnapshot({ merchantTab: tab });
+  }, [pushNavSnapshot]);
+
+  const setSelectedBagForOrder = useCallback((bag) => {
+    const nextId = bag ? bag.id : null;
+    if (nextId === navRef.current.selectedBagId) return;
+    if (nextId) {
+      pushNavSnapshot({ selectedBagId: nextId, campusDropdown: false });
+    } else {
+      goBackStep({ selectedBagId: null });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const setActivePickupPass = useCallback((order) => {
+    const nextId = order ? order.id : null;
+    if (nextId === navRef.current.pickupPassId) return;
+    if (nextId) {
+      // Close any source drawer/modal atomically in one step so Back returns straight to that drawer/modal!
+      pushNavSnapshot({
+        ordersDrawer: false,
+        consumerProfile: false,
+        campusDropdown: false,
+        pickupPassId: nextId
+      });
+    } else {
+      goBackStep({ pickupPassId: null });
+    }
+  }, [goBackStep, pushNavSnapshot]);
+
+  const selectedBagForOrder = navState.selectedBagId
+    ? bags.find(b => b.id === navState.selectedBagId) || null
+    : null;
+
+  const activePickupPass = navState.pickupPassId
+    ? orders.find(o => o.id === navState.pickupPassId) || null
+    : null;
 
   // Sync with Backend API on mount if available
   useEffect(() => {
@@ -89,16 +357,6 @@ export function AppProvider({ children }) {
     return () => clearInterval(interval);
   }, [isPlayingSimulation]);
 
-  // Toast notification helper
-  const showToast = (title, message, type = 'success') => {
-    setNotification({ title, message, type, id: Date.now() });
-    setTimeout(() => {
-      setNotification(null);
-    }, 4500);
-  };
-
-  const dismissToast = () => setNotification(null);
-
   // Switch Consumer Profile
   const loginConsumer = (consumerId) => {
     const found = DEMO_CONSUMERS.find(c => c.id === consumerId);
@@ -106,7 +364,9 @@ export function AppProvider({ children }) {
       setCurrentConsumer(found);
       setCurrentCampusId(found.campusId);
       showToast('Logged In Successfully', `Switched active profile to ${found.name} (${found.campusName.split(',')[0]})`, 'success');
-      setIsConsumerLoginModalOpen(false);
+      if (navRef.current.consumerProfileTab === 'switch' && sbIndexRef.current > 0) {
+        goBackStep({ consumerProfileTab: 'orders' });
+      }
     }
   };
 
@@ -118,7 +378,9 @@ export function AppProvider({ children }) {
       setCurrentCampusId(found.campusId);
       setIsMerchantLoggedIn(true);
       showToast('Merchant Connected', `Switched portal to ${found.name} (${found.email})`, 'success');
-      setIsMerchantLoginModalOpen(false);
+      if (navRef.current.merchantLogin) {
+        goBackStep({ merchantLogin: false });
+      }
     }
   };
 
@@ -139,7 +401,6 @@ export function AppProvider({ children }) {
     const pin = Math.floor(1000 + Math.random() * 9000).toString();
     const savedAmount = bag.originalPrice - priceInfo.currentPrice;
 
-    // Convert itemsExpected to clean string list if needed
     const itemsFormatted = (bag.itemsExpected || []).map(i => {
       if (typeof i === 'string') return i;
       return `${i.qty || '1x'} ${i.name} (Exp: ${i.exp || bag.expiryDate})`;
@@ -172,7 +433,6 @@ export function AppProvider({ children }) {
       itemsList: itemsFormatted
     };
 
-    // Optimistically update stock & orders
     setBags(prevBags =>
       prevBags.map(b =>
         b.id === bag.id
@@ -190,7 +450,6 @@ export function AppProvider({ children }) {
 
     setOrders(prevOrders => [newOrder, ...prevOrders]);
 
-    // Send to backend API asynchronously
     api.createOrder({
       productId: bag.id,
       consumerId: currentConsumer.id,
@@ -198,7 +457,6 @@ export function AppProvider({ children }) {
       simulatedTime
     }).catch(err => console.log('API sync notice:', err));
 
-    // Show celebration confetti
     try {
       confetti({
         particleCount: 80,
@@ -213,17 +471,19 @@ export function AppProvider({ children }) {
       'success'
     );
 
-    setActivePickupPass(newOrder);
-    setSelectedBagForOrder(null);
+    // Replace the OrderModal history entry with PickupPass so Back doesn't re-open checkout
+    replaceNavSnapshot({
+      selectedBagId: null,
+      pickupPassId: newOrder.id
+    });
     return newOrder;
   };
 
   // Verify and mark order collected (Merchant action)
   const verifyOrder = (verificationInput) => {
     const cleanInput = verificationInput.trim().toUpperCase();
-    
-    // Look up order matching PIN or ID and SCOPED to current logged-in merchant
-    const foundOrder = orders.find(o => 
+
+    const foundOrder = orders.find(o =>
       (o.merchantId === currentMerchant.id || !o.merchantId) &&
       (o.pin === cleanInput ||
        o.id.toUpperCase() === cleanInput ||
@@ -231,9 +491,9 @@ export function AppProvider({ children }) {
     );
 
     if (!foundOrder) {
-      return { 
-        success: false, 
-        message: `No active order found for PIN/ID "${cleanInput}" under ${currentMerchant.name}. Check order details or switch to the matching merchant.` 
+      return {
+        success: false,
+        message: `No active order found for PIN/ID "${cleanInput}" under ${currentMerchant.name}. Check order details or switch to the matching merchant.`
       };
     }
 
@@ -241,7 +501,6 @@ export function AppProvider({ children }) {
       return { success: false, message: `Order #${foundOrder.id} was already collected at ${foundOrder.collectedAt || 'earlier'}.` };
     }
 
-    // Mark as collected
     setOrders(prevOrders =>
       prevOrders.map(o =>
         o.id === foundOrder.id
@@ -250,11 +509,6 @@ export function AppProvider({ children }) {
       )
     );
 
-    if (activePickupPass && activePickupPass.id === foundOrder.id) {
-      setActivePickupPass(prev => ({ ...prev, status: 'COLLECTED', collectedAt: simulatedTime }));
-    }
-
-    // Notify backend API asynchronously
     api.verifyOrder({
       pinOrId: cleanInput,
       merchantId: currentMerchant.id,
@@ -299,8 +553,8 @@ export function AppProvider({ children }) {
       category: bagData.category || 'Packaged Groceries',
       listingType: bagData.listingType || '24_7_EXPIRY_GROCERY',
       dietary: bagData.dietary || 'Pure Veg',
-      mfgDate: bagData.mfgDate || '24 Oct 2026',
-      expiryDate: bagData.expiryDate || '30 Oct 2026',
+      mfgDate: bagData.mfgDate || 'Today',
+      expiryDate: bagData.expiryDate || 'Best Before 3 Days',
       daysUntilExpiry: bagData.daysUntilExpiry || 3,
       expiryHighlight: bagData.expiryHighlight || `Best Before ${bagData.expiryDate}`,
       expirySeverity: bagData.expirySeverity || 'medium',
@@ -328,7 +582,6 @@ export function AppProvider({ children }) {
 
     setBags(prev => [newBag, ...prev]);
 
-    // Send to backend API asynchronously
     api.createProduct({
       ...bagData,
       merchantId: currentMerchant.id,
@@ -343,7 +596,7 @@ export function AppProvider({ children }) {
   const campusBags = bags.filter(b => b.campusId === currentCampusId);
 
   const filteredBags = campusBags.filter(bag => {
-    const matchesSearch = 
+    const matchesSearch =
       bag.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       bag.merchantName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       bag.category.toLowerCase().includes(searchQuery.toLowerCase());
@@ -351,7 +604,7 @@ export function AppProvider({ children }) {
     const matchesCategory = selectedCategory === 'All' || bag.category === selectedCategory;
     const matchesDietary = filterDietary === 'All' || bag.dietary.toLowerCase().includes(filterDietary.toLowerCase());
 
-    const matchesMode = 
+    const matchesMode =
       marketModeFilter === 'ALL' ||
       (marketModeFilter === '24_7_EXPIRY_GROCERY' && bag.listingType === '24_7_EXPIRY_GROCERY') ||
       (marketModeFilter === 'NIGHT_SURPLUS_BAG' && bag.listingType === 'NIGHT_SURPLUS_BAG');
@@ -359,17 +612,11 @@ export function AppProvider({ children }) {
     return matchesSearch && matchesCategory && matchesDietary && matchesMode;
   });
 
-  // Scoped Orders for current logged in consumer
   const consumerOrders = orders.filter(o => o.consumerId === currentConsumer.id);
-
-  // Scoped Orders for current logged in merchant
   const merchantOrders = orders.filter(o => o.merchantId === currentMerchant.id);
   const merchantPendingPickups = merchantOrders.filter(o => o.status === 'READY_FOR_PICKUP');
   const merchantCollectedOrders = merchantOrders.filter(o => o.status === 'COLLECTED');
-
-  // Scoped Listings for current logged in merchant
   const merchantBags = bags.filter(b => b.merchantId === currentMerchant.id);
-
   const esgMetrics = aggregateEsgMetrics(orders, GRANT_METRICS);
 
   return (
@@ -378,8 +625,21 @@ export function AppProvider({ children }) {
         currentCampus,
         currentCampusId,
         setCurrentCampusId,
-        currentRole,
+        selectCampus,
+        currentRole: navState.role,
         setCurrentRole,
+        marketViewMode: navState.marketView,
+        setMarketViewMode,
+        isCampusDropdownOpen: navState.campusDropdown,
+        setIsCampusDropdownOpen,
+        isOrdersDrawerOpen: navState.ordersDrawer,
+        setIsOrdersDrawerOpen,
+        isCreateBagModalOpen: navState.createBagModal,
+        setIsCreateBagModalOpen,
+        consumerProfileTab: navState.consumerProfileTab,
+        setConsumerProfileTab,
+        merchantTab: navState.merchantTab,
+        setMerchantTab,
         simulatedTime,
         setSimulatedTime,
         isPlayingSimulation,
@@ -387,17 +647,15 @@ export function AppProvider({ children }) {
         // Consumers
         currentConsumer,
         loginConsumer,
-        isConsumerProfileOpen,
+        isConsumerProfileOpen: navState.consumerProfile,
         setIsConsumerProfileOpen,
-        isConsumerLoginModalOpen,
-        setIsConsumerLoginModalOpen,
         consumerOrders,
         // Merchants
         currentMerchant,
         isMerchantLoggedIn,
         loginMerchant,
         logoutMerchant,
-        isMerchantLoginModalOpen,
+        isMerchantLoginModalOpen: navState.merchantLogin,
         setIsMerchantLoginModalOpen,
         merchantOrders,
         merchantPendingPickups,

@@ -27,13 +27,15 @@ export default function MerchantDashboard() {
     merchantCollectedOrders,
     merchantBags,
     verifyOrder,
-    simulatedTime
+    simulatedTime,
+    isCreateBagModalOpen: isCreateModalOpen,
+    setIsCreateBagModalOpen: setIsCreateModalOpen,
+    merchantTab: activeTab,
+    setMerchantTab: setActiveTab
   } = useApp();
 
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [verificationInput, setVerificationInput] = useState('');
   const [verificationResult, setVerificationResult] = useState(null);
-  const [activeTab, setActiveTab] = useState('inventory'); // 'inventory' | 'history'
 
   const tonightRevenue = merchantCollectedOrders.reduce((acc, o) => acc + Math.round(o.paidPrice * 0.82), 0);
   const tonightWasteDivertedKg = merchantCollectedOrders.reduce((acc, o) => acc + (o.foodRescuedKg || 0.85), 0).toFixed(1);

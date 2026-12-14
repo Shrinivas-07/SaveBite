@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { CAMPUSES } from '../data/mockData';
 import SaveBiteLogo from './SaveBiteLogo';
@@ -17,7 +17,9 @@ export default function Navbar({ onOpenOrdersDrawer }) {
   const {
     currentCampus,
     currentCampusId,
-    setCurrentCampusId,
+    selectCampus,
+    isCampusDropdownOpen: campusDropdownOpen,
+    setIsCampusDropdownOpen: setCampusDropdownOpen,
     currentRole,
     setCurrentRole,
     currentConsumer,
@@ -29,7 +31,6 @@ export default function Navbar({ onOpenOrdersDrawer }) {
     bags
   } = useApp();
 
-  const [campusDropdownOpen, setCampusDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   const activeOrdersCount = consumerOrders.filter(o => o.status === 'READY_FOR_PICKUP').length;
@@ -111,8 +112,7 @@ export default function Navbar({ onOpenOrdersDrawer }) {
                           <button
                             key={campus.id}
                             onClick={() => {
-                              setCurrentCampusId(campus.id);
-                              setCampusDropdownOpen(false);
+                              selectCampus(campus.id);
                             }}
                             className={`w-full text-left px-3 py-2.5 rounded-xl text-xs transition-colors flex items-start justify-between gap-2.5 ${
                               isSelected

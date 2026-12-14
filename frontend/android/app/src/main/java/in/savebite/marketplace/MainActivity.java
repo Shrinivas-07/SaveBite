@@ -5,12 +5,16 @@ import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+
+    private long lastBackPressMs = 0L;
+    private Toast exitToast = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,17 +39,51 @@ public class MainActivity extends BridgeActivity {
             settings.setDatabaseEnabled(true);
         }
 
-        // Handle Android hardware/gesture back button cleanly inside WebView history
+        // Step-by-step backward navigation through SPA history, with double-back-to-exit guard at root
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 WebView webView = getBridge() != null ? getBridge().getWebView() : null;
-                if (webView != null && webView.canGoBack()) {
+                String currentUrl = webView != null ? webView.getUrl() : null;
+                boolean isOfflineScreen = currentUrl != null && currentUrl.endsWith("/offline.html");
+
+                if (webView != null && !isOfflineScreen && webView.canGoBack()) {
+                    lastBackPressMs = 0L;
                     webView.goBack();
-                } else {
+                    return;
+                }
+
+                long now = System.currentTimeMillis();
+                if (now - lastBackPressMs < 2000L) {
+                    if (exitToast != null) {
+                        exitToast.cancel();
+                    }
                     moveTaskToBack(true);
+                    return;
+                }
+
+                lastBackPressMs = now;
+                if (webView != null && !isOfflineScreen) {
+                    webView.evaluateJavascript(
+                        "(function(){ if (window.__savebiteHandleRootBack) { window.__savebiteHandleRootBack(); return true; } return false; })()",
+                        value -> {
+                            if (!"true".equals(value)) {
+                                showNativeExitToast();
+                            }
+                        }
+                    );
+                } else {
+                    showNativeExitToast();
                 }
             }
         });
+    }
+
+    private void showNativeExitToast() {
+        if (exitToast != null) {
+            exitToast.cancel();
+        }
+        exitToast = Toast.makeText(this, "Press back again to exit SaveBite", Toast.LENGTH_SHORT);
+        exitToast.show();
     }
 }

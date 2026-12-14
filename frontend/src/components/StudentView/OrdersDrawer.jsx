@@ -145,7 +145,6 @@ export default function OrdersDrawer({ isOpen, onClose }) {
                     <button
                       onClick={() => {
                         setActivePickupPass(order);
-                        onClose();
                       }}
                       className="w-full mt-3 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center gap-1.5 transition-colors"
                     >
