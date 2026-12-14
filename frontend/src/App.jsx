@@ -17,7 +17,7 @@ function AppContent() {
   const [isOrdersDrawerOpen, setIsOrdersDrawerOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 pb-20 md:pb-0 overflow-x-clip">
 
       {/* Top Navbar with Unified Brand Logo, Campus Switcher & Profile controls */}
       <Navbar onOpenOrdersDrawer={() => setIsOrdersDrawerOpen(true)} />
