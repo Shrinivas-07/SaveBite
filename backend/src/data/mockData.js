@@ -1,3 +1,14 @@
+// Dynamic date helpers so demo expiry & manufacture dates stay fresh
+function offsetDateString(daysOffset) {
+  const date = new Date();
+  date.setDate(date.getDate() + daysOffset);
+  return date.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
 export const CAMPUSES = [
   {
     id: 'shobhit-meerut',
@@ -5,7 +16,7 @@ export const CAMPUSES = [
     city: 'Meerut, UP',
     coordinates: [29.0683, 77.7086],
     landmark: 'NH-58, Modipuram Bypass',
-    activeBagsCount: 22,
+    activeBagsCount: 7,
     avgDiscount: '68%',
     description: 'Serving Shobhit University hostels, Modipuram town & Roorkee Road partner stores.'
   },
@@ -15,7 +26,7 @@ export const CAMPUSES = [
     city: 'New Delhi',
     coordinates: [28.6904, 77.2074],
     landmark: 'Hudson Lane & Kamla Nagar',
-    activeBagsCount: 28,
+    activeBagsCount: 5,
     avgDiscount: '70%',
     description: 'Serving SRCC, Hindu, Hansraj hostels, Hudson Lane cafes & Kamla Nagar bakeries.'
   },
@@ -25,14 +36,24 @@ export const CAMPUSES = [
     city: 'New Delhi',
     coordinates: [28.5833, 77.1636],
     landmark: 'Satya Niketan & Benito Juarez Marg',
-    activeBagsCount: 24,
-    avgDiscount: '65%',
+    activeBagsCount: 4,
+    avgDiscount: '66%',
     description: 'Serving Venkateswara, ARSD, Motilal hostels & Satya Niketan cafe hub.'
+  },
+  {
+    id: 'amity-noida',
+    name: 'Amity & Sector-125 Hub, Noida',
+    city: 'Noida, UP',
+    coordinates: [28.5440, 77.3330],
+    landmark: 'Sector 125 & Expressview Arcade',
+    activeBagsCount: 4,
+    avgDiscount: '67%',
+    description: 'Serving Amity University hostels, Sector 125 tech parks & dark-store hubs.'
   }
 ];
 
 // ==========================================
-// 5 PRELOADED DEMO CONSUMER PROFILES
+// 8 PRELOADED DEMO CONSUMER PROFILES
 // ==========================================
 export const DEMO_CONSUMERS = [
   {
@@ -124,13 +145,68 @@ export const DEMO_CONSUMERS = [
     rescuedMealsCount: 9,
     walletBalanceINR: 260,
     joinedDate: 'May 2025'
+  },
+  {
+    id: 'user-06',
+    name: 'Kabir Verma',
+    email: 'kabir.verma@srcc.du.ac.in',
+    phone: '+91 98112 33445',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+    campusId: 'du-north',
+    campusName: 'Delhi University (North Campus)',
+    studentId: 'DU-2024-COM214',
+    program: 'B.Com (Hons), SRCC North Campus',
+    hostelAddress: 'Room 48, SRCC Boys Hostel, Maurice Nagar, Delhi',
+    dietaryPreference: 'Pure Veg',
+    totalSavedINR: 3140,
+    co2PreventedKg: 18.9,
+    rescuedMealsCount: 10,
+    walletBalanceINR: 430,
+    joinedDate: 'August 2025'
+  },
+  {
+    id: 'user-07',
+    name: 'Sneha Kapoor',
+    email: 'sneha.kapoor@s.amity.edu',
+    phone: '+91 99104 77889',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
+    campusId: 'amity-noida',
+    campusName: 'Amity & Sector-125 Hub, Noida',
+    studentId: 'AU-2024-AI093',
+    program: 'B.Tech AI & Data Science (2nd Year)',
+    hostelAddress: 'Tower B-604, Amity Residency, Sector 125, Noida',
+    dietaryPreference: 'Eggless / Veg',
+    totalSavedINR: 2690,
+    co2PreventedKg: 15.8,
+    rescuedMealsCount: 7,
+    walletBalanceINR: 390,
+    joinedDate: 'November 2025'
+  },
+  {
+    id: 'user-08',
+    name: 'Aditya Chauhan',
+    email: 'aditya.chauhan@arsd.du.ac.in',
+    phone: '+91 97118 22334',
+    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80',
+    campusId: 'du-south',
+    campusName: 'Delhi University (South Campus)',
+    studentId: 'DU-2023-PHY052',
+    program: 'B.Sc (Hons) Physics, ARSD College',
+    hostelAddress: '28B Moti Bagh South, Near Nanakpura Gurudwara, New Delhi',
+    dietaryPreference: 'Vegetarian',
+    totalSavedINR: 2150,
+    co2PreventedKg: 12.4,
+    rescuedMealsCount: 6,
+    walletBalanceINR: 275,
+    joinedDate: 'January 2026'
   }
 ];
 
 // ==========================================
-// 5 PRELOADED DEMO BUSINESS / MERCHANT PROFILES
+// 12 PRELOADED DEMO BUSINESS / MERCHANT PROFILES
 // ==========================================
 export const DEMO_MERCHANTS = [
+  // Shobhit University, Modipuram
   {
     id: 'merch-01',
     name: "Shobhit Central Food Court & Baker's Corner",
@@ -225,16 +301,174 @@ export const DEMO_MERCHANTS = [
     totalRevenueSalvagedINR: 51800,
     totalBagsRescued: 232,
     wasteDivertedKg: 139.2
+  },
+  {
+    id: 'merch-06',
+    name: 'GreenBowl Hostel Fresh & Cold-Press Hub',
+    email: 'greenbowl.meerut@savebite.in',
+    phone: '+91 97561 30405',
+    fssai: '1272500800211',
+    type: 'Hydroponic Salad & Cold-Pressed Juice Bar',
+    category: 'Healthy & Beverages',
+    campusId: 'shobhit-meerut',
+    campusName: 'Shobhit University, Modipuram',
+    address: 'Block D Gate, Pallavpuram Phase 2, Modipuram, Meerut',
+    operatingHours: '9:00 AM – 10:30 PM',
+    rating: 4.8,
+    reviewsCount: 86,
+    avatar: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 28400,
+    totalBagsRescued: 148,
+    wasteDivertedKg: 112.0
+  },
+
+  // Delhi University (North Campus)
+  {
+    id: 'merch-07',
+    name: 'Hudson Bakehouse & Croissanterie',
+    email: 'hudson.bakehouse@savebite.in',
+    phone: '+91 98114 66210',
+    fssai: '1332400100452',
+    type: 'Artisan French Bakery & Cafe',
+    category: 'Bakery & Pastries',
+    campusId: 'du-north',
+    campusName: 'Delhi University (North Campus)',
+    address: '2520 Hudson Lane, GTB Nagar, New Delhi',
+    operatingHours: '9:00 AM – 11:00 PM',
+    rating: 4.9,
+    reviewsCount: 245,
+    avatar: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 84600,
+    totalBagsRescued: 392,
+    wasteDivertedKg: 318.0
+  },
+  {
+    id: 'merch-08',
+    name: 'ZeptoFlash Dark Store #11 (Kamla Nagar)',
+    email: 'zeptoflash.north@savebite.in',
+    phone: '+91 98990 11882',
+    fssai: '1332400900317',
+    type: '10-Min Quick-Commerce Dark Store Hub',
+    category: 'Packaged Groceries',
+    campusId: 'du-north',
+    campusName: 'Delhi University (North Campus)',
+    address: 'Bungalow Road Basement Hub, Kamla Nagar, New Delhi',
+    operatingHours: '24/7 Dynamic Expiry Liquidation',
+    rating: 4.8,
+    reviewsCount: 418,
+    avatar: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 138900,
+    totalBagsRescued: 615,
+    wasteDivertedKg: 522.8
+  },
+  {
+    id: 'merch-09',
+    name: "Rico's Student Bistro & Cold Deli",
+    email: 'ricos.north@savebite.in',
+    phone: '+91 98711 54090',
+    fssai: '1332300300774',
+    type: 'Campus Cafe & Gourmet Kitchen',
+    category: 'Cafe Meals',
+    campusId: 'du-north',
+    campusName: 'Delhi University (North Campus)',
+    address: '2526 First Floor, Hudson Lane, Kingsway Camp, Delhi',
+    operatingHours: '11:00 AM – 11:00 PM',
+    rating: 4.7,
+    reviewsCount: 196,
+    avatar: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 56200,
+    totalBagsRescued: 244,
+    wasteDivertedKg: 190.4
+  },
+
+  // Delhi University (South Campus)
+  {
+    id: 'merch-10',
+    name: 'Satya Niketan Crumb & Brew Patisserie',
+    email: 'crumbbrew.south@savebite.in',
+    phone: '+91 98107 43912',
+    fssai: '1332400500821',
+    type: 'Boutique Dessert Studio & Coffee Bar',
+    category: 'Fine Pastries',
+    campusId: 'du-south',
+    campusName: 'Delhi University (South Campus)',
+    address: 'Shop 44, Satya Niketan, Opp. Venkateswara College, Delhi',
+    operatingHours: '10:00 AM – 10:45 PM',
+    rating: 4.8,
+    reviewsCount: 173,
+    avatar: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 61500,
+    totalBagsRescued: 278,
+    wasteDivertedKg: 215.6
+  },
+  {
+    id: 'merch-11',
+    name: 'FreshMart Express Dark Store (Moti Bagh)',
+    email: 'freshmart.south@savebite.in',
+    phone: '+91 98188 77601',
+    fssai: '1332500200148',
+    type: '24/7 Urban Micro-Fulfillment Hub',
+    category: 'Packaged Groceries',
+    campusId: 'du-south',
+    campusName: 'Delhi University (South Campus)',
+    address: 'Benito Juarez Marg Corner Hub, South Campus, New Delhi',
+    operatingHours: '24/7 Dynamic Expiry Liquidation',
+    rating: 4.9,
+    reviewsCount: 289,
+    avatar: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 94200,
+    totalBagsRescued: 421,
+    wasteDivertedKg: 364.2
+  },
+
+  // Amity & Sector 125 Hub, Noida
+  {
+    id: 'merch-12',
+    name: 'Sector-125 Artisan Boulangerie & Deli',
+    email: 'boulangerie.noida@savebite.in',
+    phone: '+91 98912 34901',
+    fssai: '1272401100540',
+    type: 'European Bakery & Campus Deli',
+    category: 'Artisan Breads',
+    campusId: 'amity-noida',
+    campusName: 'Amity & Sector-125 Hub, Noida',
+    address: 'Expressview Arcade, Sector 125, Noida',
+    operatingHours: '8:30 AM – 10:30 PM',
+    rating: 4.8,
+    reviewsCount: 158,
+    avatar: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 53400,
+    totalBagsRescued: 249,
+    wasteDivertedKg: 204.5
+  },
+  {
+    id: 'merch-13',
+    name: 'BlinkNow Dark Store #19 (Noida 126)',
+    email: 'blinknow.noida@savebite.in',
+    phone: '+91 98109 88776',
+    fssai: '1272500400612',
+    type: '10-Min Quick-Commerce Dark Store Hub',
+    category: 'Packaged Groceries',
+    campusId: 'amity-noida',
+    campusName: 'Amity & Sector-125 Hub, Noida',
+    address: 'Plot 14, Sector 126, Near Amity Gate 2, Noida',
+    operatingHours: '24/7 Dynamic Expiry Liquidation',
+    rating: 4.9,
+    reviewsCount: 342,
+    avatar: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=150&auto=format&fit=crop&q=80',
+    totalRevenueSalvagedINR: 108400,
+    totalBagsRescued: 486,
+    wasteDivertedKg: 412.0
   }
 ];
 
 // ==========================================
-// 24/7 DYNAMIC EXPIRY GROCERIES & NIGHT SURPLUS
+// 20 LIVE PRODUCTS ACROSS ALL 4 CAMPUSES
 // ==========================================
 export const INITIAL_BAGS = [
-  // --- SHOBHIT UNIVERSITY, MODIPURAM (MEERUT) ---
-  
-  // 1. 24/7 Near-Expiry Grocery item from QuickBlink Dark Store
+  // ------------------------------------------
+  // 1. SHOBHIT UNIVERSITY, MODIPURAM (7 Items)
+  // ------------------------------------------
   {
     id: 'bag-su-03',
     merchantId: 'merch-03',
@@ -250,12 +484,12 @@ export const INITIAL_BAGS = [
     category: 'Packaged Groceries',
     listingType: '24_7_EXPIRY_GROCERY',
     dietary: 'Vegetarian',
-    mfgDate: '18 Oct 2026',
-    expiryDate: '30 Oct 2026',
+    mfgDate: offsetDateString(-7),
+    expiryDate: offsetDateString(3),
     daysUntilExpiry: 3,
-    expiryHighlight: 'Best Before 30 Oct (3 Days Left)',
-    expirySeverity: 'medium', // 'critical' (<2d), 'medium' (3-5d), 'normal' (>5d)
-    description: 'High-velocity dairy, breakfast drinks and gourmet snacks nearing expiration date. 100% sealed, temperature controlled & safe.',
+    expiryHighlight: `Best Before ${offsetDateString(3)} (3 Days Left)`,
+    expirySeverity: 'medium',
+    description: 'High-velocity dairy, breakfast drinks and gourmet snacks nearing expiration date. 100% sealed, cold-chain stored & safe.',
     image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&auto=format&fit=crop&q=80',
     originalPrice: 480,
     floorPrice: 159,
@@ -265,10 +499,10 @@ export const INITIAL_BAGS = [
     pickupWindow: 'Anytime Today (Open 24/7 Pickup)',
     status: 'ACTIVE',
     itemsExpected: [
-      { name: 'Amul Taaza Homogenised Toned Milk (1 Litre)', qty: '1 unit', mfg: '16 Oct 2026', exp: '31 Oct 2026' },
-      { name: 'Epigamia Greek Yogurt (Blueberry, 120g)', qty: '2 tubs', mfg: '18 Oct 2026', exp: '29 Oct 2026' },
-      { name: 'Hershey’s Chocolate Flavoured Milk Shake (180ml)', qty: '1 pack', mfg: '10 Oct 2026', exp: '02 Nov 2026' },
-      { name: 'Yoga Bar Multigrain Energy Bar (38g)', qty: '2 bars', mfg: '05 Oct 2026', exp: '05 Nov 2026' }
+      { name: 'Amul Taaza Homogenised Toned Milk (1 Litre)', qty: '1 unit', mfg: offsetDateString(-8), exp: offsetDateString(4) },
+      { name: 'Epigamia Greek Yogurt (Blueberry, 120g)', qty: '2 tubs', mfg: offsetDateString(-7), exp: offsetDateString(2) },
+      { name: "Hershey's Chocolate Flavoured Milk Shake (180ml)", qty: '1 pack', mfg: offsetDateString(-14), exp: offsetDateString(5) },
+      { name: 'Yoga Bar Multigrain Energy Bar (38g)', qty: '2 bars', mfg: offsetDateString(-20), exp: offsetDateString(7) }
     ],
     co2OffsetKg: 3.2,
     foodWeightKg: 1.4,
@@ -279,8 +513,6 @@ export const INITIAL_BAGS = [
       { time: '21:30', price: 159, discountPercent: 67, label: 'Final Clearance Floor' }
     ]
   },
-
-  // 2. Night Deal from Shobhit Central Mess & Bakery
   {
     id: 'bag-su-01',
     merchantId: 'merch-01',
@@ -297,7 +529,7 @@ export const INITIAL_BAGS = [
     listingType: 'NIGHT_SURPLUS_BAG',
     dietary: 'Pure Veg',
     mfgDate: 'Today (Baked 2:00 PM)',
-    expiryDate: 'Tomorrow (Consume within 24h)',
+    expiryDate: `${offsetDateString(1)} (24h Window)`,
     daysUntilExpiry: 1,
     expiryHighlight: 'Daily Fresh Bake • Consume within 24 Hours',
     expirySeverity: 'critical',
@@ -324,8 +556,6 @@ export const INITIAL_BAGS = [
       { time: '22:00', price: 120, discountPercent: 73, label: 'Closing Steal' }
     ]
   },
-
-  // 3. 24/7 Expiry Bread & Muffin Box from Modipuram Sweets
   {
     id: 'bag-su-02',
     merchantId: 'merch-02',
@@ -341,12 +571,12 @@ export const INITIAL_BAGS = [
     category: 'Artisan Breads',
     listingType: '24_7_EXPIRY_GROCERY',
     dietary: 'Eggless / Veg',
-    mfgDate: '24 Oct 2026',
-    expiryDate: '29 Oct 2026',
+    mfgDate: offsetDateString(-3),
+    expiryDate: offsetDateString(2),
     daysUntilExpiry: 2,
-    expiryHighlight: 'Best Before 29 Oct (2 Days Left)',
+    expiryHighlight: `Best Before ${offsetDateString(2)} (2 Days Left)`,
     expirySeverity: 'critical',
-    description: 'Whole wheat artisan sourdough loaf, blueberry streusel muffins, and herb focaccia rolls. High fiber, eggless, perfect for hostel pantry.',
+    description: 'Whole wheat artisan sourdough loaf, blueberry streusel muffins, and herb focaccia rolls. High fiber, eggless, ideal for hostel pantry.',
     image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80',
     originalPrice: 550,
     floorPrice: 160,
@@ -356,9 +586,9 @@ export const INITIAL_BAGS = [
     pickupWindow: 'Available All Day until 10:30 PM',
     status: 'ACTIVE',
     itemsExpected: [
-      { name: 'Artisan Whole Wheat Multigrain Boule', qty: '1 unit (400g)', mfg: '24 Oct 2026', exp: '29 Oct 2026' },
-      { name: 'Eggless Blueberry Streusel Muffins', qty: '3 pcs', mfg: '25 Oct 2026', exp: '29 Oct 2026' },
-      { name: 'Rosemary & Sea Salt Focaccia Herb Rolls', qty: '2 pcs', mfg: '24 Oct 2026', exp: '28 Oct 2026' }
+      { name: 'Artisan Whole Wheat Multigrain Boule', qty: '1 unit (400g)', mfg: offsetDateString(-3), exp: offsetDateString(2) },
+      { name: 'Eggless Blueberry Streusel Muffins', qty: '3 pcs', mfg: offsetDateString(-2), exp: offsetDateString(2) },
+      { name: 'Rosemary & Sea Salt Focaccia Herb Rolls', qty: '2 pcs', mfg: offsetDateString(-3), exp: offsetDateString(1) }
     ],
     co2OffsetKg: 2.4,
     foodWeightKg: 1.0,
@@ -369,8 +599,6 @@ export const INITIAL_BAGS = [
       { time: '22:00', price: 160, discountPercent: 71, label: 'Last Call' }
     ]
   },
-
-  // 4. Night Deal from Highway Cafe
   {
     id: 'bag-su-04',
     merchantId: 'merch-04',
@@ -385,7 +613,7 @@ export const INITIAL_BAGS = [
     title: 'Gourmet Grilled Paneer Sub & Pasta Salad Bag',
     category: 'Cafe Meals',
     listingType: 'NIGHT_SURPLUS_BAG',
-    dietary: 'Veg / Paneer',
+    dietary: 'Pure Veg',
     mfgDate: 'Today (Prepared 5:00 PM)',
     expiryDate: 'Tonight 11:30 PM (Fresh Shift Run)',
     daysUntilExpiry: 1,
@@ -414,8 +642,6 @@ export const INITIAL_BAGS = [
       { time: '22:15', price: 140, discountPercent: 71, label: 'Doorstep Floor' }
     ]
   },
-
-  // 5. 24/7 Expiry Pastries from The Oven Patisserie
   {
     id: 'bag-su-05',
     merchantId: 'merch-05',
@@ -431,12 +657,12 @@ export const INITIAL_BAGS = [
     category: 'Fine Pastries',
     listingType: '24_7_EXPIRY_GROCERY',
     dietary: 'Eggless / Pure Veg',
-    mfgDate: '25 Oct 2026',
-    expiryDate: '28 Oct 2026',
+    mfgDate: offsetDateString(-1),
+    expiryDate: offsetDateString(1),
     daysUntilExpiry: 1,
-    expiryHighlight: 'Best Before 28 Oct (Tomorrow!)',
+    expiryHighlight: `Best Before ${offsetDateString(1)} (Tomorrow!)`,
     expirySeverity: 'critical',
-    description: 'Display case gourmet desserts reaching display expiry: Belgian dark chocolate mousse slice, red velvet cake, and assorted French macarons.',
+    description: 'Display case gourmet desserts reaching display expiry: Belgian dark chocolate mousse slice, red velvet cake, and assorted macarons.',
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80',
     originalPrice: 600,
     floorPrice: 175,
@@ -446,9 +672,9 @@ export const INITIAL_BAGS = [
     pickupWindow: 'Open All Day until 10:15 PM',
     status: 'ACTIVE',
     itemsExpected: [
-      { name: 'Belgian Dark Chocolate Mousse Slice', qty: '1 slice', mfg: '25 Oct 2026', exp: '28 Oct 2026' },
-      { name: 'Velvet Dream Cream Cheese Cake Slice', qty: '1 slice', mfg: '25 Oct 2026', exp: '28 Oct 2026' },
-      { name: 'Assorted French Macarons (Pistachio & Berry)', qty: '3 pcs', mfg: '24 Oct 2026', exp: '29 Oct 2026' }
+      { name: 'Belgian Dark Chocolate Mousse Slice', qty: '1 slice', mfg: offsetDateString(-1), exp: offsetDateString(1) },
+      { name: 'Velvet Dream Cream Cheese Cake Slice', qty: '1 slice', mfg: offsetDateString(-1), exp: offsetDateString(1) },
+      { name: 'Assorted French Macarons (Pistachio & Berry)', qty: '3 pcs', mfg: offsetDateString(-2), exp: offsetDateString(2) }
     ],
     co2OffsetKg: 1.8,
     foodWeightKg: 0.6,
@@ -459,8 +685,6 @@ export const INITIAL_BAGS = [
       { time: '21:45', price: 175, discountPercent: 71, label: 'Final Call' }
     ]
   },
-
-  // 6. 24/7 Expiry Organic Juices & Granola from QuickBlink
   {
     id: 'bag-su-06',
     merchantId: 'merch-03',
@@ -469,19 +693,19 @@ export const INITIAL_BAGS = [
     merchantType: '10-Min Quick-Commerce Dark Store Hub',
     merchantAddress: 'Warehouse Hub 4, Pallavpuram Ph-1, Modipuram Bypass, Meerut',
     distance: '1.8 km',
-    coordinates: [29.0621, 77.7135],
+    coordinates: [29.0628, 77.7145],
     rating: 4.9,
     reviewsCount: 312,
     title: 'Sealed Juice & Imported Snack Clearance Box',
     category: 'Packaged Groceries',
     listingType: '24_7_EXPIRY_GROCERY',
     dietary: 'Vegetarian',
-    mfgDate: '10 Sep 2026',
-    expiryDate: '04 Nov 2026',
+    mfgDate: offsetDateString(-45),
+    expiryDate: offsetDateString(8),
     daysUntilExpiry: 8,
-    expiryHighlight: 'Best Before 04 Nov (8 Days Remaining)',
+    expiryHighlight: `Best Before ${offsetDateString(8)} (8 Days Remaining)`,
     expirySeverity: 'normal',
-    description: 'Factory-sealed imported cold pressed juices, roasted almond energy packs, and salsa dips with 1 week to Best Before date.',
+    description: 'Factory-sealed cold pressed juices, roasted almond energy packs, and chunky salsa dips with 1 week to Best Before date.',
     image: 'https://images.unsplash.com/photo-1622484216774-7e793910c2c1?w=600&auto=format&fit=crop&q=80',
     originalPrice: 620,
     floorPrice: 199,
@@ -491,9 +715,9 @@ export const INITIAL_BAGS = [
     pickupWindow: 'Open 24/7 for Pickup',
     status: 'ACTIVE',
     itemsExpected: [
-      { name: 'Raw Pressery Cold Pressed Guava Juice (1 Litre)', qty: '1 bottle', mfg: '12 Sep 2026', exp: '04 Nov 2026' },
-      { name: 'Tong Garden Salted Roasted Almonds (140g)', qty: '1 pack', mfg: '01 Aug 2026', exp: '06 Nov 2026' },
-      { name: 'Cornitos Nacho Crisps with Chunky Salsa Dip', qty: '1 combo', mfg: '15 Aug 2026', exp: '08 Nov 2026' }
+      { name: 'Raw Pressery Cold Pressed Guava Juice (1 Litre)', qty: '1 bottle', mfg: offsetDateString(-35), exp: offsetDateString(8) },
+      { name: 'Tong Garden Salted Roasted Almonds (140g)', qty: '1 pack', mfg: offsetDateString(-60), exp: offsetDateString(10) },
+      { name: 'Cornitos Nacho Crisps with Chunky Salsa Dip', qty: '1 combo', mfg: offsetDateString(-50), exp: offsetDateString(12) }
     ],
     co2OffsetKg: 2.9,
     foodWeightKg: 1.2,
@@ -503,19 +727,628 @@ export const INITIAL_BAGS = [
       { time: '19:00', price: 220, discountPercent: 65, label: 'Evening Markdown' },
       { time: '22:00', price: 199, discountPercent: 68, label: 'Floor Clearance' }
     ]
+  },
+  {
+    id: 'bag-su-07',
+    merchantId: 'merch-06',
+    campusId: 'shobhit-meerut',
+    merchantName: 'GreenBowl Hostel Fresh & Cold-Press Hub',
+    merchantType: 'Hydroponic Salad & Cold-Pressed Juice Bar',
+    merchantAddress: 'Block D Gate, Pallavpuram Phase 2, Modipuram, Meerut',
+    distance: '0.9 km',
+    coordinates: [29.0649, 77.7058],
+    rating: 4.8,
+    reviewsCount: 86,
+    title: 'Hydroponic Quinoa Bowl & Cold-Press Detox Pack',
+    category: 'Healthy & Beverages',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    dietary: 'Pure Veg',
+    mfgDate: 'Today (Prepped 4:30 PM)',
+    expiryDate: `${offsetDateString(1)} (18h Chilled Shelf-Life)`,
+    daysUntilExpiry: 1,
+    expiryHighlight: 'Chilled Fresh Pack • Consume Within 18h',
+    expirySeverity: 'critical',
+    description: 'High-protein quinoa falafel grain bowl paired with two cold-pressed Valencia orange & berry smoothies kept chilled at 4°C.',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 540,
+    floorPrice: 155,
+    currentPrice: 175,
+    quantityAvailable: 4,
+    totalBagsToday: 6,
+    pickupWindow: '9:00 PM – 10:30 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Mediterranean Chickpea & Quinoa Power Bowl', qty: '1 bowl (380g)', mfg: 'Today 4:30 PM', exp: 'Tomorrow 10:00 AM' },
+      { name: 'Cold-Pressed Valencia Orange & Chia Bottle', qty: '2 bottles (250ml)', mfg: 'Today 3:00 PM', exp: offsetDateString(1) }
+    ],
+    co2OffsetKg: 2.3,
+    foodWeightKg: 0.9,
+    pricingSchedule: [
+      { time: '20:00', price: 270, discountPercent: 50, label: 'Evening Fresh Drop' },
+      { time: '21:00', price: 210, discountPercent: 61, label: 'Night Markdown' },
+      { time: '21:30', price: 175, discountPercent: 68, label: 'Hostel Rush' },
+      { time: '22:00', price: 155, discountPercent: 71, label: 'Closing Floor' }
+    ]
+  },
+
+  // ------------------------------------------
+  // 2. DELHI UNIVERSITY NORTH CAMPUS (5 Items)
+  // ------------------------------------------
+  {
+    id: 'bag-dun-01',
+    merchantId: 'merch-07',
+    campusId: 'du-north',
+    merchantName: 'Hudson Bakehouse & Croissanterie',
+    merchantType: 'Artisan French Bakery & Cafe',
+    merchantAddress: '2520 Hudson Lane, GTB Nagar, New Delhi',
+    distance: '0.5 km',
+    coordinates: [28.6952, 77.2065],
+    rating: 4.9,
+    reviewsCount: 245,
+    title: 'Hudson Lane Butter Croissant & Cheesecake Night Bag',
+    category: 'Bakery & Pastries',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    dietary: 'Eggless / Veg',
+    mfgDate: 'Today (Baked 3:00 PM)',
+    expiryDate: `${offsetDateString(1)} (24h Window)`,
+    daysUntilExpiry: 1,
+    expiryHighlight: 'Fresh Artisan Batch • Consume within 24 Hours',
+    expirySeverity: 'critical',
+    description: 'Hand-laminated almond croissants, Basque burnt cheesecake slice, and pain au chocolat remaining from today’s Hudson Lane bake.',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 680,
+    floorPrice: 185,
+    currentPrice: 215,
+    quantityAvailable: 5,
+    totalBagsToday: 10,
+    pickupWindow: '9:30 PM – 11:00 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'French Butter & Roasted Almond Croissants', qty: '2 pcs', mfg: 'Today 3:00 PM', exp: offsetDateString(1) },
+      { name: 'Eggless Burnt Basque Cheesecake Slice', qty: '1 slice', mfg: 'Today 2:00 PM', exp: offsetDateString(1) },
+      { name: 'Cinnamon Swirl Brioche Bun', qty: '1 pc', mfg: 'Today 4:00 PM', exp: offsetDateString(1) }
+    ],
+    co2OffsetKg: 2.5,
+    foodWeightKg: 0.95,
+    pricingSchedule: [
+      { time: '20:00', price: 340, discountPercent: 50, label: 'Evening Window' },
+      { time: '21:00', price: 259, discountPercent: 62, label: 'North Campus Rush' },
+      { time: '21:30', price: 215, discountPercent: 68, label: 'Flash Decay' },
+      { time: '22:00', price: 185, discountPercent: 73, label: 'Closing Floor' }
+    ]
+  },
+  {
+    id: 'bag-dun-02',
+    merchantId: 'merch-08',
+    campusId: 'du-north',
+    merchantName: 'ZeptoFlash Dark Store #11 (Kamla Nagar)',
+    merchantType: '10-Min Quick-Commerce Dark Store Hub',
+    merchantAddress: 'Bungalow Road Basement Hub, Kamla Nagar, New Delhi',
+    distance: '0.8 km',
+    coordinates: [28.6815, 77.2055],
+    rating: 4.8,
+    reviewsCount: 418,
+    title: 'Hostel High-Protein Dairy, Oats & Cold Coffee Crate',
+    category: 'Packaged Groceries',
+    listingType: '24_7_EXPIRY_GROCERY',
+    dietary: 'Pure Veg',
+    mfgDate: offsetDateString(-10),
+    expiryDate: offsetDateString(4),
+    daysUntilExpiry: 4,
+    expiryHighlight: `Best Before ${offsetDateString(4)} (4 Days Left)`,
+    expirySeverity: 'medium',
+    description: 'Chilled protein milkshakes, Sleepy Owl cold brew cans, Greek yogurt cups, and rolled oats delisted from 10-min shelf window.',
+    image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 590,
+    floorPrice: 179,
+    currentPrice: 199,
+    quantityAvailable: 7,
+    totalBagsToday: 14,
+    pickupWindow: 'Anytime Today (Open 24/7 Pickup)',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Epigamia Turbo High-Protein Milkshake (250ml)', qty: '2 bottles', mfg: offsetDateString(-10), exp: offsetDateString(4) },
+      { name: 'Sleepy Owl Hazelnut Cold Brew Can (200ml)', qty: '2 cans', mfg: offsetDateString(-15), exp: offsetDateString(6) },
+      { name: 'Pintola High-Protein Dark Chocolate Oats (400g)', qty: '1 jar', mfg: offsetDateString(-25), exp: offsetDateString(9) }
+    ],
+    co2OffsetKg: 3.4,
+    foodWeightKg: 1.5,
+    pricingSchedule: [
+      { time: '10:00', price: 295, discountPercent: 50, label: 'Morning Expiry Drop' },
+      { time: '15:00', price: 239, discountPercent: 59, label: 'Mid-Day Markdown' },
+      { time: '19:30', price: 199, discountPercent: 66, label: 'Evening Liquidation' },
+      { time: '22:00', price: 179, discountPercent: 70, label: 'Final Floor' }
+    ]
+  },
+  {
+    id: 'bag-dun-03',
+    merchantId: 'merch-09',
+    campusId: 'du-north',
+    merchantName: "Rico's Student Bistro & Cold Deli",
+    merchantType: 'Campus Cafe & Gourmet Kitchen',
+    merchantAddress: '2526 First Floor, Hudson Lane, Kingsway Camp, Delhi',
+    distance: '0.6 km',
+    coordinates: [28.6946, 77.2078],
+    rating: 4.7,
+    reviewsCount: 196,
+    title: 'Mediterranean Mezze Wrap & Iced Peach Tea Bag',
+    category: 'Cafe Meals',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    dietary: 'Vegetarian',
+    mfgDate: 'Today (Prepared 5:30 PM)',
+    expiryDate: 'Tonight 11:45 PM',
+    daysUntilExpiry: 1,
+    expiryHighlight: 'Fresh Bistro Shift Surplus • Consume Tonight',
+    expirySeverity: 'critical',
+    description: 'Crispy falafel hummus pita wraps, herb roasted potato wedges, and chilled peach iced tea prepared for the dinner rush.',
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 520,
+    floorPrice: 149,
+    currentPrice: 169,
+    quantityAvailable: 4,
+    totalBagsToday: 7,
+    pickupWindow: '10:00 PM – 11:00 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Smoky Hummus & Crispy Falafel Pita Wrap', qty: '2 halves', mfg: 'Today 5:30 PM', exp: 'Tonight' },
+      { name: 'Rosemary Baked Potato Wedges with Dip', qty: '1 box (220g)', mfg: 'Today 6:00 PM', exp: 'Tonight' },
+      { name: 'House Brewed Peach Iced Tea Bottle', qty: '1 bottle (300ml)', mfg: 'Today 4:00 PM', exp: 'Tonight' }
+    ],
+    co2OffsetKg: 2.2,
+    foodWeightKg: 0.85,
+    pricingSchedule: [
+      { time: '20:00', price: 260, discountPercent: 50, label: 'Dinner Shift End' },
+      { time: '21:00', price: 199, discountPercent: 62, label: 'Campus Drop' },
+      { time: '21:30', price: 169, discountPercent: 68, label: 'Night Rush' },
+      { time: '22:00', price: 149, discountPercent: 71, label: 'Floor Steal' }
+    ]
+  },
+  {
+    id: 'bag-dun-04',
+    merchantId: 'merch-07',
+    campusId: 'du-north',
+    merchantName: 'Hudson Bakehouse & Croissanterie',
+    merchantType: 'Artisan French Bakery & Cafe',
+    merchantAddress: '2520 Hudson Lane, GTB Nagar, New Delhi',
+    distance: '0.5 km',
+    coordinates: [28.6955, 77.2070],
+    rating: 4.9,
+    reviewsCount: 245,
+    title: 'Seeded Rye Sourdough & Garlic Brioche Twin Box',
+    category: 'Artisan Breads',
+    listingType: '24_7_EXPIRY_GROCERY',
+    dietary: 'Pure Veg',
+    mfgDate: offsetDateString(-2),
+    expiryDate: offsetDateString(2),
+    daysUntilExpiry: 2,
+    expiryHighlight: `Best Before ${offsetDateString(2)} (2 Days Left)`,
+    expirySeverity: 'critical',
+    description: 'Slow-fermented 24h sourdough loaves and pull-apart Korean cream cheese garlic buns sealed fresh for dorm toasters.',
+    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 560,
+    floorPrice: 165,
+    currentPrice: 185,
+    quantityAvailable: 3,
+    totalBagsToday: 5,
+    pickupWindow: 'Open All Day until 11:00 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Flax & Pumpkin Seed Artisan Sourdough Loaf', qty: '1 loaf (450g)', mfg: offsetDateString(-2), exp: offsetDateString(2) },
+      { name: 'Eggless Garlic Herb Pull-Apart Brioche', qty: '2 buns', mfg: offsetDateString(-1), exp: offsetDateString(2) }
+    ],
+    co2OffsetKg: 2.3,
+    foodWeightKg: 0.95,
+    pricingSchedule: [
+      { time: '11:00', price: 280, discountPercent: 50, label: 'Morning Loaf Rotation' },
+      { time: '16:30', price: 225, discountPercent: 60, label: 'Evening Slice Cut' },
+      { time: '20:30', price: 185, discountPercent: 67, label: 'Night Clearance' },
+      { time: '22:00', price: 165, discountPercent: 71, label: 'Last Call' }
+    ]
+  },
+  {
+    id: 'bag-dun-05',
+    merchantId: 'merch-08',
+    campusId: 'du-north',
+    merchantName: 'ZeptoFlash Dark Store #11 (Kamla Nagar)',
+    merchantType: '10-Min Quick-Commerce Dark Store Hub',
+    merchantAddress: 'Bungalow Road Basement Hub, Kamla Nagar, New Delhi',
+    distance: '0.8 km',
+    coordinates: [28.6820, 77.2064],
+    rating: 4.8,
+    reviewsCount: 418,
+    title: 'Matcha Kombucha, Berry Smoothie & Nut Mix Box',
+    category: 'Healthy & Beverages',
+    listingType: '24_7_EXPIRY_GROCERY',
+    dietary: 'Pure Veg',
+    mfgDate: offsetDateString(-20),
+    expiryDate: offsetDateString(6),
+    daysUntilExpiry: 6,
+    expiryHighlight: `Best Before ${offsetDateString(6)} (6 Days Remaining)`,
+    expirySeverity: 'normal',
+    description: 'Chilled probiotic kombucha bottles, cold-pressed berry smoothies, and trail mix jars approaching dark-store rotation cutoff.',
+    image: 'https://images.unsplash.com/photo-1622484216774-7e793910c2c1?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 640,
+    floorPrice: 199,
+    currentPrice: 224,
+    quantityAvailable: 6,
+    totalBagsToday: 10,
+    pickupWindow: 'Open 24/7 for Pickup',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Mossant Ginger Lemon Probiotic Kombucha (330ml)', qty: '2 bottles', mfg: offsetDateString(-20), exp: offsetDateString(6) },
+      { name: 'Raw Pressery Berry Blast Smoothie (250ml)', qty: '2 bottles', mfg: offsetDateString(-12), exp: offsetDateString(5) },
+      { name: 'Happilo Superfood Trail Mix Pouch (150g)', qty: '1 pack', mfg: offsetDateString(-35), exp: offsetDateString(11) }
+    ],
+    co2OffsetKg: 3.0,
+    foodWeightKg: 1.3,
+    pricingSchedule: [
+      { time: '09:00', price: 320, discountPercent: 50, label: 'Morning Rotation' },
+      { time: '15:00', price: 265, discountPercent: 59, label: 'Mid-Day Drop' },
+      { time: '19:30', price: 224, discountPercent: 65, label: 'Evening Cut' },
+      { time: '22:00', price: 199, discountPercent: 69, label: 'Clearance Floor' }
+    ]
+  },
+
+  // ------------------------------------------
+  // 3. DELHI UNIVERSITY SOUTH CAMPUS (4 Items)
+  // ------------------------------------------
+  {
+    id: 'bag-dus-01',
+    merchantId: 'merch-10',
+    campusId: 'du-south',
+    merchantName: 'Satya Niketan Crumb & Brew Patisserie',
+    merchantType: 'Boutique Dessert Studio & Coffee Bar',
+    merchantAddress: 'Shop 44, Satya Niketan, Opp. Venkateswara College, Delhi',
+    distance: '0.3 km',
+    coordinates: [28.5872, 77.1670],
+    rating: 4.8,
+    reviewsCount: 173,
+    title: 'Fudge Walnut Brownie & Red Velvet Jar Night Box',
+    category: 'Fine Pastries',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    dietary: 'Eggless / Pure Veg',
+    mfgDate: 'Today (Baked 3:30 PM)',
+    expiryDate: `${offsetDateString(1)} (24h Window)`,
+    daysUntilExpiry: 1,
+    expiryHighlight: 'Fresh Dessert Case • Consume within 24h',
+    expirySeverity: 'critical',
+    description: 'Rich gooey Belgian brownie squares, red velvet cream-cheese dessert jars, and dark chocolate chip cookies from Satya Niketan.',
+    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 580,
+    floorPrice: 169,
+    currentPrice: 189,
+    quantityAvailable: 4,
+    totalBagsToday: 8,
+    pickupWindow: '9:30 PM – 10:45 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Belgian Fudge Walnut Brownie Bars', qty: '2 pcs', mfg: 'Today 3:30 PM', exp: offsetDateString(1) },
+      { name: 'Red Velvet Cream Cheese Dessert Jar', qty: '1 jar (180g)', mfg: 'Today 2:00 PM', exp: offsetDateString(1) },
+      { name: 'Double Dark Chocochip Soft Cookies', qty: '2 pcs', mfg: 'Today 4:00 PM', exp: offsetDateString(2) }
+    ],
+    co2OffsetKg: 2.0,
+    foodWeightKg: 0.75,
+    pricingSchedule: [
+      { time: '20:00', price: 290, discountPercent: 50, label: 'Evening Dessert Drop' },
+      { time: '21:00', price: 225, discountPercent: 61, label: 'Night Markdown' },
+      { time: '21:30', price: 189, discountPercent: 67, label: 'Flash Rush' },
+      { time: '22:00', price: 169, discountPercent: 71, label: 'Closing Steal' }
+    ]
+  },
+  {
+    id: 'bag-dus-02',
+    merchantId: 'merch-11',
+    campusId: 'du-south',
+    merchantName: 'FreshMart Express Dark Store (Moti Bagh)',
+    merchantType: '24/7 Urban Micro-Fulfillment Hub',
+    merchantAddress: 'Benito Juarez Marg Corner Hub, South Campus, New Delhi',
+    distance: '0.6 km',
+    coordinates: [28.5811, 77.1618],
+    rating: 4.9,
+    reviewsCount: 289,
+    title: 'South Campus Breakfast Dairy, Bagel & Butter Box',
+    category: 'Packaged Groceries',
+    listingType: '24_7_EXPIRY_GROCERY',
+    dietary: 'Vegetarian',
+    mfgDate: offsetDateString(-6),
+    expiryDate: offsetDateString(3),
+    daysUntilExpiry: 3,
+    expiryHighlight: `Best Before ${offsetDateString(3)} (3 Days Left)`,
+    expirySeverity: 'medium',
+    description: 'Sealed lactose-free milk cartons, multi-seed bagels, Amul herb butter, and fruit yogurt packs with 3 days left on Best Before.',
+    image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 510,
+    floorPrice: 165,
+    currentPrice: 185,
+    quantityAvailable: 6,
+    totalBagsToday: 11,
+    pickupWindow: 'Anytime Today (Open 24/7 Pickup)',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Amul Lactose Free Milk Pack (250ml)', qty: '2 cartons', mfg: offsetDateString(-10), exp: offsetDateString(4) },
+      { name: 'Everything Sesame & Multiseed Bagels', qty: '4 bagels', mfg: offsetDateString(-4), exp: offsetDateString(3) },
+      { name: 'Dlecta Cream Cheese & Herb Spread (150g)', qty: '1 tub', mfg: offsetDateString(-8), exp: offsetDateString(4) }
+    ],
+    co2OffsetKg: 3.1,
+    foodWeightKg: 1.35,
+    pricingSchedule: [
+      { time: '10:00', price: 255, discountPercent: 50, label: 'Morning Near-Expiry' },
+      { time: '15:00', price: 215, discountPercent: 58, label: 'Afternoon Cut' },
+      { time: '19:30', price: 185, discountPercent: 64, label: 'Evening Markdown' },
+      { time: '22:00', price: 165, discountPercent: 68, label: 'Floor Clearance' }
+    ]
+  },
+  {
+    id: 'bag-dus-03',
+    merchantId: 'merch-10',
+    campusId: 'du-south',
+    merchantName: 'Satya Niketan Crumb & Brew Patisserie',
+    merchantType: 'Boutique Dessert Studio & Coffee Bar',
+    merchantAddress: 'Shop 44, Satya Niketan, Opp. Venkateswara College, Delhi',
+    distance: '0.3 km',
+    coordinates: [28.5868, 77.1665],
+    rating: 4.8,
+    reviewsCount: 173,
+    title: 'Smoked Paneer Pesto Panini & Cold Brew Meal Bag',
+    category: 'Cafe Meals',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    dietary: 'Pure Veg',
+    mfgDate: 'Today (Prepped 5:00 PM)',
+    expiryDate: 'Tonight 11:30 PM',
+    daysUntilExpiry: 1,
+    expiryHighlight: 'Fresh Cafe Shift Surplus • Consume Tonight',
+    expirySeverity: 'critical',
+    description: 'Toasted basil pesto paneer focaccia paninis paired with spiced peri-peri fries cup and Vietnamese iced cold brew.',
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 470,
+    floorPrice: 139,
+    currentPrice: 159,
+    quantityAvailable: 3,
+    totalBagsToday: 6,
+    pickupWindow: '9:45 PM – 10:45 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Basil Pesto & Charred Paneer Focaccia Panini', qty: '1 full', mfg: 'Today 5:00 PM', exp: 'Tonight' },
+      { name: 'Vietnamese Sweetened Cold Brew Bottle', qty: '1 bottle (250ml)', mfg: 'Today 4:00 PM', exp: 'Tonight' }
+    ],
+    co2OffsetKg: 1.9,
+    foodWeightKg: 0.72,
+    pricingSchedule: [
+      { time: '20:00', price: 235, discountPercent: 50, label: 'Cafe Shift End' },
+      { time: '21:00', price: 185, discountPercent: 61, label: 'Evening Rush' },
+      { time: '21:30', price: 159, discountPercent: 66, label: 'Student Steal' },
+      { time: '22:00', price: 139, discountPercent: 70, label: 'Closing Floor' }
+    ]
+  },
+  {
+    id: 'bag-dus-04',
+    merchantId: 'merch-11',
+    campusId: 'du-south',
+    merchantName: 'FreshMart Express Dark Store (Moti Bagh)',
+    merchantType: '24/7 Urban Micro-Fulfillment Hub',
+    merchantAddress: 'Benito Juarez Marg Corner Hub, South Campus, New Delhi',
+    distance: '0.6 km',
+    coordinates: [28.5818, 77.1625],
+    rating: 4.9,
+    reviewsCount: 289,
+    title: 'Organic Coconut Water, Granola & Chia Bar Pack',
+    category: 'Healthy & Beverages',
+    listingType: '24_7_EXPIRY_GROCERY',
+    dietary: 'Pure Veg',
+    mfgDate: offsetDateString(-18),
+    expiryDate: offsetDateString(5),
+    daysUntilExpiry: 5,
+    expiryHighlight: `Best Before ${offsetDateString(5)} (5 Days Left)`,
+    expirySeverity: 'normal',
+    description: 'Tender coconut water tetra packs, toasted almond cranberry granola pouches, and dark cacao chia snack bars.',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 560,
+    floorPrice: 179,
+    currentPrice: 199,
+    quantityAvailable: 5,
+    totalBagsToday: 9,
+    pickupWindow: 'Open 24/7 for Pickup',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Paper Boat Tender Coconut Water (200ml)', qty: '3 packs', mfg: offsetDateString(-22), exp: offsetDateString(5) },
+      { name: 'Yoga Bar Cranberry Almond Crunchy Granola (350g)', qty: '1 pouch', mfg: offsetDateString(-18), exp: offsetDateString(7) }
+    ],
+    co2OffsetKg: 2.7,
+    foodWeightKg: 1.15,
+    pricingSchedule: [
+      { time: '09:00', price: 280, discountPercent: 50, label: 'Morning Rotation' },
+      { time: '14:00', price: 235, discountPercent: 58, label: 'Afternoon Markdown' },
+      { time: '19:00', price: 199, discountPercent: 64, label: 'Evening Liquidation' },
+      { time: '22:00', price: 179, discountPercent: 68, label: 'Final Floor' }
+    ]
+  },
+
+  // ------------------------------------------
+  // 4. AMITY & SECTOR-125 HUB, NOIDA (4 Items)
+  // ------------------------------------------
+  {
+    id: 'bag-noi-01',
+    merchantId: 'merch-12',
+    campusId: 'amity-noida',
+    merchantName: 'Sector-125 Artisan Boulangerie & Deli',
+    merchantType: 'European Bakery & Campus Deli',
+    merchantAddress: 'Expressview Arcade, Sector 125, Noida',
+    distance: '0.4 km',
+    coordinates: [28.5458, 77.3345],
+    rating: 4.8,
+    reviewsCount: 158,
+    title: 'French Fruit Tart, Brioche & Baguette Night Bag',
+    category: 'Bakery & Pastries',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    dietary: 'Eggless / Veg',
+    mfgDate: 'Today (Baked 2:30 PM)',
+    expiryDate: `${offsetDateString(1)} (24h Window)`,
+    daysUntilExpiry: 1,
+    expiryHighlight: 'Fresh Evening Bake • Consume within 24h',
+    expirySeverity: 'critical',
+    description: 'Crusty Parisian sourdough baguettes, seasonal berry custard tarts, and savory herb puff swirls baked fresh this afternoon.',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 600,
+    floorPrice: 165,
+    currentPrice: 189,
+    quantityAvailable: 4,
+    totalBagsToday: 8,
+    pickupWindow: '9:15 PM – 10:30 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Classic Parisian Crusty Baguette', qty: '1 loaf', mfg: 'Today 2:30 PM', exp: offsetDateString(1) },
+      { name: 'Seasonal Strawberry & Vanilla Custard Tarts', qty: '2 tarts', mfg: 'Today 3:00 PM', exp: offsetDateString(1) },
+      { name: 'Jalapeno & Cheddar Puff Swirls', qty: '2 pcs', mfg: 'Today 4:00 PM', exp: offsetDateString(1) }
+    ],
+    co2OffsetKg: 2.3,
+    foodWeightKg: 0.9,
+    pricingSchedule: [
+      { time: '20:00', price: 300, discountPercent: 50, label: 'Evening Window' },
+      { time: '21:00', price: 229, discountPercent: 62, label: 'Night Markdown' },
+      { time: '21:30', price: 189, discountPercent: 68, label: 'Flash Decay' },
+      { time: '22:00', price: 165, discountPercent: 73, label: 'Closing Steal' }
+    ]
+  },
+  {
+    id: 'bag-noi-02',
+    merchantId: 'merch-13',
+    campusId: 'amity-noida',
+    merchantName: 'BlinkNow Dark Store #19 (Noida 126)',
+    merchantType: '10-Min Quick-Commerce Dark Store Hub',
+    merchantAddress: 'Plot 14, Sector 126, Near Amity Gate 2, Noida',
+    distance: '0.7 km',
+    coordinates: [28.5416, 77.3318],
+    rating: 4.9,
+    reviewsCount: 342,
+    title: 'Cold-Chain Yogurt, Paneer & Multigrain Bread Crate',
+    category: 'Packaged Groceries',
+    listingType: '24_7_EXPIRY_GROCERY',
+    dietary: 'Pure Veg',
+    mfgDate: offsetDateString(-5),
+    expiryDate: offsetDateString(2),
+    daysUntilExpiry: 2,
+    expiryHighlight: `Best Before ${offsetDateString(2)} (2 Days Left)`,
+    expirySeverity: 'critical',
+    description: 'Vacuum-packed malai paneer, Epigamia Greek yogurt cups, and zero-maida multigrain bread sealed at dark-store cold room.',
+    image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 520,
+    floorPrice: 159,
+    currentPrice: 179,
+    quantityAvailable: 6,
+    totalBagsToday: 12,
+    pickupWindow: 'Anytime Today (Open 24/7 Pickup)',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Amul Fresh Malai Paneer Vacuum Pack (200g)', qty: '2 packs', mfg: offsetDateString(-5), exp: offsetDateString(2) },
+      { name: 'Zero-Maida Multigrain Sandwich Bread', qty: '1 loaf', mfg: offsetDateString(-3), exp: offsetDateString(2) },
+      { name: 'Epigamia Mango Greek Yogurt (120g)', qty: '2 cups', mfg: offsetDateString(-6), exp: offsetDateString(3) }
+    ],
+    co2OffsetKg: 3.3,
+    foodWeightKg: 1.4,
+    pricingSchedule: [
+      { time: '10:00', price: 260, discountPercent: 50, label: 'Morning Near-Expiry' },
+      { time: '14:30', price: 215, discountPercent: 59, label: 'Mid-Day Markdown' },
+      { time: '19:00', price: 179, discountPercent: 66, label: 'Evening Liquidation' },
+      { time: '22:00', price: 159, discountPercent: 69, label: 'Final Floor' }
+    ]
+  },
+  {
+    id: 'bag-noi-03',
+    merchantId: 'merch-12',
+    campusId: 'amity-noida',
+    merchantName: 'Sector-125 Artisan Boulangerie & Deli',
+    merchantType: 'European Bakery & Campus Deli',
+    merchantAddress: 'Expressview Arcade, Sector 125, Noida',
+    distance: '0.4 km',
+    coordinates: [28.5462, 77.3350],
+    rating: 4.8,
+    reviewsCount: 158,
+    title: 'Avocado Chipotle Wrap & Matcha Cooler Meal Bag',
+    category: 'Cafe Meals',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    dietary: 'Vegetarian',
+    mfgDate: 'Today (Prepped 5:15 PM)',
+    expiryDate: 'Tonight 11:30 PM',
+    daysUntilExpiry: 1,
+    expiryHighlight: 'Fresh Kitchen Surplus • Consume Tonight',
+    expirySeverity: 'critical',
+    description: 'Whole-wheat chipotle veggie wraps, roasted sweet potato salad cup, and chilled iced matcha mint cooler from the deli counter.',
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 540,
+    floorPrice: 155,
+    currentPrice: 175,
+    quantityAvailable: 3,
+    totalBagsToday: 6,
+    pickupWindow: '9:30 PM – 10:30 PM',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Smoky Chipotle & Grilled Cottage Cheese Wrap', qty: '1 full wrap', mfg: 'Today 5:15 PM', exp: 'Tonight' },
+      { name: 'Herb Sweet Potato & Quinoa Deli Cup', qty: '1 cup (240g)', mfg: 'Today 5:00 PM', exp: 'Tonight' },
+      { name: 'Iced Matcha Mint Latte Bottle', qty: '1 bottle (250ml)', mfg: 'Today 4:00 PM', exp: 'Tonight' }
+    ],
+    co2OffsetKg: 2.1,
+    foodWeightKg: 0.8,
+    pricingSchedule: [
+      { time: '20:00', price: 270, discountPercent: 50, label: 'Deli Shift End' },
+      { time: '21:00', price: 205, discountPercent: 62, label: 'Night Drop' },
+      { time: '21:30', price: 175, discountPercent: 68, label: 'Express Rush' },
+      { time: '22:00', price: 155, discountPercent: 71, label: 'Closing Floor' }
+    ]
+  },
+  {
+    id: 'bag-noi-04',
+    merchantId: 'merch-13',
+    campusId: 'amity-noida',
+    merchantName: 'BlinkNow Dark Store #19 (Noida 126)',
+    merchantType: '10-Min Quick-Commerce Dark Store Hub',
+    merchantAddress: 'Plot 14, Sector 126, Near Amity Gate 2, Noida',
+    distance: '0.7 km',
+    coordinates: [28.5422, 77.3322],
+    rating: 4.9,
+    reviewsCount: 342,
+    title: 'Artisan Multigrain Focaccia & Cold-Pressed Juice Box',
+    category: 'Artisan Breads',
+    listingType: '24_7_EXPIRY_GROCERY',
+    dietary: 'Eggless / Veg',
+    mfgDate: offsetDateString(-2),
+    expiryDate: offsetDateString(3),
+    daysUntilExpiry: 3,
+    expiryHighlight: `Best Before ${offsetDateString(3)} (3 Days Left)`,
+    expirySeverity: 'medium',
+    description: 'Sealed olive-rosemary focaccia loaves paired with 2 cold-pressed pomegranate juices at dark-store liquidation pricing.',
+    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80',
+    originalPrice: 510,
+    floorPrice: 155,
+    currentPrice: 179,
+    quantityAvailable: 4,
+    totalBagsToday: 7,
+    pickupWindow: 'Open 24/7 for Pickup',
+    status: 'ACTIVE',
+    itemsExpected: [
+      { name: 'Olive & Sea Salt Artisan Focaccia Bread', qty: '1 pack (320g)', mfg: offsetDateString(-2), exp: offsetDateString(3) },
+      { name: 'Cold-Pressed Anar Pomegranate Juice (250ml)', qty: '2 bottles', mfg: offsetDateString(-10), exp: offsetDateString(4) }
+    ],
+    co2OffsetKg: 2.6,
+    foodWeightKg: 1.05,
+    pricingSchedule: [
+      { time: '10:00', price: 255, discountPercent: 50, label: 'Morning Rotation' },
+      { time: '15:00', price: 210, discountPercent: 59, label: 'Mid-Day Cut' },
+      { time: '19:30', price: 179, discountPercent: 65, label: 'Evening Liquidation' },
+      { time: '22:00', price: 155, discountPercent: 70, label: 'Floor Steal' }
+    ]
   }
 ];
 
 // ==========================================
-// INITIAL ORDERS HISTORY (Scoped with Consumer & Merchant IDs)
+// INITIAL ORDERS HISTORY (All 8 Consumers & All Merchants Covered)
 // ==========================================
 export const INITIAL_ORDERS = [
   {
     id: 'ORD-7819',
-    consumerId: 'user-01', // Aarav Sharma
+    consumerId: 'user-01',
     consumerName: 'Aarav Sharma (SU-2023-CS041)',
     consumerEmail: 'aarav.sharma@shobhit.edu.in',
-    merchantId: 'merch-01', // Shobhit Central Food Court
+    merchantId: 'merch-01',
     merchantName: "Shobhit Central Food Court & Baker's Corner",
     campusId: 'shobhit-meerut',
     bagId: 'bag-su-01',
@@ -542,17 +1375,17 @@ export const INITIAL_ORDERS = [
   },
   {
     id: 'ORD-6240',
-    consumerId: 'user-01', // Aarav Sharma
+    consumerId: 'user-01',
     consumerName: 'Aarav Sharma (SU-2023-CS041)',
     consumerEmail: 'aarav.sharma@shobhit.edu.in',
-    merchantId: 'merch-03', // QuickBlink Dark Store
+    merchantId: 'merch-03',
     merchantName: 'QuickBlink Dark Store #04 (Modipuram)',
     campusId: 'shobhit-meerut',
     bagId: 'bag-su-03',
     bagTitle: 'Near-Expiry Dairy & Breakfast Essentials Combo',
     listingType: '24_7_EXPIRY_GROCERY',
-    expiryDate: '30 Oct 2026',
-    mfgDate: '18 Oct 2026',
+    expiryDate: offsetDateString(3),
+    mfgDate: offsetDateString(-7),
     originalPrice: 480,
     paidPrice: 179,
     savedAmount: 301,
@@ -566,24 +1399,24 @@ export const INITIAL_ORDERS = [
     collectedAt: 'Yesterday 9:18 PM',
     paymentMode: 'UPI (PhonePe)',
     itemsList: [
-      'Amul Taaza Milk 1L (Exp: 31 Oct)',
-      'Epigamia Greek Yogurt Blueberry 2x (Exp: 29 Oct)',
-      'Yoga Bar Energy Bars 2x (Exp: 05 Nov)'
+      `Amul Taaza Milk 1L (Exp: ${offsetDateString(4)})`,
+      `Epigamia Greek Yogurt Blueberry 2x (Exp: ${offsetDateString(2)})`,
+      `Yoga Bar Energy Bars 2x (Exp: ${offsetDateString(7)})`
     ]
   },
   {
     id: 'ORD-5192',
-    consumerId: 'user-03', // Rohan Mehta
+    consumerId: 'user-03',
     consumerName: 'Rohan Mehta (SU-2024-BT019)',
     consumerEmail: 'rohan.mehta@shobhit.edu.in',
-    merchantId: 'merch-02', // Modipuram Sweets
+    merchantId: 'merch-02',
     merchantName: 'Modipuram Sweets & Artisan Bakehouse',
     campusId: 'shobhit-meerut',
     bagId: 'bag-su-02',
     bagTitle: 'Artisan Whole Wheat Sourdough & Muffin Box',
     listingType: '24_7_EXPIRY_GROCERY',
-    expiryDate: '29 Oct 2026',
-    mfgDate: '24 Oct 2026',
+    expiryDate: offsetDateString(2),
+    mfgDate: offsetDateString(-3),
     originalPrice: 550,
     paidPrice: 179,
     savedAmount: 371,
@@ -591,52 +1424,296 @@ export const INITIAL_ORDERS = [
     foodRescuedKg: 1.0,
     pin: '7721',
     qrPayload: 'SAVEBITE:ORD-5192:MODIPURAM:PIN7721',
-    status: 'COLLECTED',
+    status: 'READY_FOR_PICKUP',
     pickupWindow: 'Today until 10:30 PM',
     orderedAt: 'Today 2:15 PM',
-    collectedAt: 'Today 3:10 PM',
     paymentMode: 'UPI (Paytm)',
     itemsList: [
-      '1x Whole Wheat Multigrain Loaf (Exp: 29 Oct)',
-      '3x Blueberry Muffins (Exp: 29 Oct)'
+      `1x Whole Wheat Multigrain Loaf (Exp: ${offsetDateString(2)})`,
+      `3x Blueberry Muffins (Exp: ${offsetDateString(2)})`
     ]
   },
   {
     id: 'ORD-9034',
-    consumerId: 'user-02', // Priya Patel
-    consumerName: 'Priya Patel (DU-MBA108)',
+    consumerId: 'user-02',
+    consumerName: 'Priya Patel (DU-2024-MBA108)',
     consumerEmail: 'priya.patel@fms.du.ac.in',
-    merchantId: 'merch-01', // Shobhit Central
-    merchantName: "Shobhit Central Food Court & Baker's Corner",
-    campusId: 'shobhit-meerut',
-    bagId: 'bag-su-01',
-    bagTitle: 'Gourmet Pastry & Savory Evening Surprise Bag',
+    merchantId: 'merch-07',
+    merchantName: 'Hudson Bakehouse & Croissanterie',
+    campusId: 'du-north',
+    bagId: 'bag-dun-01',
+    bagTitle: 'Hudson Lane Butter Croissant & Cheesecake Night Bag',
     listingType: 'NIGHT_SURPLUS_BAG',
     expiryDate: '24h Shelf-life',
-    mfgDate: 'Yesterday',
-    originalPrice: 450,
-    paidPrice: 149,
-    savedAmount: 301,
-    co2SavedKg: 2.1,
-    foodRescuedKg: 0.85,
+    mfgDate: 'Today 3:00 PM',
+    originalPrice: 680,
+    paidPrice: 215,
+    savedAmount: 465,
+    co2SavedKg: 2.5,
+    foodRescuedKg: 0.95,
     pin: '4419',
-    qrPayload: 'SAVEBITE:ORD-9034:SHOBHIT:PIN4419',
-    status: 'COLLECTED',
-    pickupWindow: '9:15 PM – 10:15 PM',
-    orderedAt: 'Yesterday 9:30 PM',
-    collectedAt: 'Yesterday 9:55 PM',
+    qrPayload: 'SAVEBITE:ORD-9034:DU-NORTH:PIN4419',
+    status: 'READY_FOR_PICKUP',
+    pickupWindow: '9:30 PM – 11:00 PM',
+    orderedAt: 'Today 9:12 PM',
     paymentMode: 'UPI (Google Pay)',
-    itemsList: ['2x Chocolate Truffle Pastries', '2x Veg Patties']
+    itemsList: [
+      '2x French Butter & Almond Croissants (Exp: 24h)',
+      '1x Eggless Burnt Basque Cheesecake Slice (Exp: 24h)'
+    ]
+  },
+  {
+    id: 'ORD-4318',
+    consumerId: 'user-02',
+    consumerName: 'Priya Patel (DU-2024-MBA108)',
+    consumerEmail: 'priya.patel@fms.du.ac.in',
+    merchantId: 'merch-08',
+    merchantName: 'ZeptoFlash Dark Store #11 (Kamla Nagar)',
+    campusId: 'du-north',
+    bagId: 'bag-dun-02',
+    bagTitle: 'Hostel High-Protein Dairy, Oats & Cold Coffee Crate',
+    listingType: '24_7_EXPIRY_GROCERY',
+    expiryDate: offsetDateString(4),
+    mfgDate: offsetDateString(-10),
+    originalPrice: 590,
+    paidPrice: 199,
+    savedAmount: 391,
+    co2SavedKg: 3.4,
+    foodRescuedKg: 1.5,
+    pin: '6185',
+    qrPayload: 'SAVEBITE:ORD-4318:DU-NORTH:PIN6185',
+    status: 'COLLECTED',
+    pickupWindow: 'Open 24/7 Pickup',
+    orderedAt: 'Yesterday 7:45 PM',
+    collectedAt: 'Yesterday 8:15 PM',
+    paymentMode: 'UPI (Google Pay)',
+    itemsList: [
+      '2x Epigamia Turbo Protein Milkshake',
+      '2x Sleepy Owl Hazelnut Cold Brew',
+      '1x Pintola Dark Chocolate Oats'
+    ]
+  },
+  {
+    id: 'ORD-3890',
+    consumerId: 'user-04',
+    consumerName: 'Ananya Iyer (DU-2023-ECO077)',
+    consumerEmail: 'ananya.iyer@svc.du.ac.in',
+    merchantId: 'merch-10',
+    merchantName: 'Satya Niketan Crumb & Brew Patisserie',
+    campusId: 'du-south',
+    bagId: 'bag-dus-01',
+    bagTitle: 'Fudge Walnut Brownie & Red Velvet Jar Night Box',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    expiryDate: '24h Shelf-life',
+    mfgDate: 'Today 3:30 PM',
+    originalPrice: 580,
+    paidPrice: 189,
+    savedAmount: 391,
+    co2SavedKg: 2.0,
+    foodRescuedKg: 0.75,
+    pin: '2954',
+    qrPayload: 'SAVEBITE:ORD-3890:DU-SOUTH:PIN2954',
+    status: 'READY_FOR_PICKUP',
+    pickupWindow: '9:30 PM – 10:45 PM',
+    orderedAt: 'Today 9:20 PM',
+    paymentMode: 'UPI (PhonePe)',
+    itemsList: [
+      '2x Belgian Fudge Walnut Brownie Bars',
+      '1x Red Velvet Cream Cheese Dessert Jar',
+      '2x Double Dark Chocochip Soft Cookies'
+    ]
+  },
+  {
+    id: 'ORD-3511',
+    consumerId: 'user-05',
+    consumerName: 'Vikram Singh (SU-2022-PHD004)',
+    consumerEmail: 'vikram.singh@shobhit.edu.in',
+    merchantId: 'merch-04',
+    merchantName: 'Highway Cafe & Deli Lounge (NH-58)',
+    campusId: 'shobhit-meerut',
+    bagId: 'bag-su-04',
+    bagTitle: 'Gourmet Grilled Paneer Sub & Pasta Salad Bag',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    expiryDate: 'Tonight 11:30 PM',
+    mfgDate: 'Today 5:00 PM',
+    originalPrice: 490,
+    paidPrice: 159,
+    savedAmount: 331,
+    co2SavedKg: 2.0,
+    foodRescuedKg: 0.75,
+    pin: '5190',
+    qrPayload: 'SAVEBITE:ORD-3511:SHOBHIT:PIN5190',
+    status: 'READY_FOR_PICKUP',
+    pickupWindow: '9:45 PM – 10:45 PM',
+    orderedAt: 'Today 9:18 PM',
+    paymentMode: 'UPI (Paytm)',
+    itemsList: [
+      '1x Peri-Peri Grilled Paneer Footlong Sub',
+      '1x Italian Herb Cold Pasta Salad Cup',
+      '1x Fresh Mint Mojito Cooler'
+    ]
+  },
+  {
+    id: 'ORD-3104',
+    consumerId: 'user-05',
+    consumerName: 'Vikram Singh (SU-2022-PHD004)',
+    consumerEmail: 'vikram.singh@shobhit.edu.in',
+    merchantId: 'merch-05',
+    merchantName: 'The Oven Heritage Patisserie',
+    campusId: 'shobhit-meerut',
+    bagId: 'bag-su-05',
+    bagTitle: 'Luxury Cake Slice & French Macaron Box',
+    listingType: '24_7_EXPIRY_GROCERY',
+    expiryDate: offsetDateString(1),
+    mfgDate: offsetDateString(-1),
+    originalPrice: 600,
+    paidPrice: 189,
+    savedAmount: 411,
+    co2SavedKg: 1.8,
+    foodRescuedKg: 0.6,
+    pin: '7340',
+    qrPayload: 'SAVEBITE:ORD-3104:SHOBHIT:PIN7340',
+    status: 'COLLECTED',
+    pickupWindow: 'Open All Day until 10:15 PM',
+    orderedAt: 'Yesterday 6:10 PM',
+    collectedAt: 'Yesterday 6:48 PM',
+    paymentMode: 'UPI (Google Pay)',
+    itemsList: [
+      '1x Belgian Dark Chocolate Mousse Slice',
+      '1x Velvet Dream Cream Cheese Cake Slice',
+      '3x Assorted French Macarons'
+    ]
+  },
+  {
+    id: 'ORD-2845',
+    consumerId: 'user-06',
+    consumerName: 'Kabir Verma (DU-2024-COM214)',
+    consumerEmail: 'kabir.verma@srcc.du.ac.in',
+    merchantId: 'merch-09',
+    merchantName: "Rico's Student Bistro & Cold Deli",
+    campusId: 'du-north',
+    bagId: 'bag-dun-03',
+    bagTitle: 'Mediterranean Mezze Wrap & Iced Peach Tea Bag',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    expiryDate: 'Tonight 11:45 PM',
+    mfgDate: 'Today 5:30 PM',
+    originalPrice: 520,
+    paidPrice: 169,
+    savedAmount: 351,
+    co2SavedKg: 2.2,
+    foodRescuedKg: 0.85,
+    pin: '9082',
+    qrPayload: 'SAVEBITE:ORD-2845:DU-NORTH:PIN9082',
+    status: 'READY_FOR_PICKUP',
+    pickupWindow: '10:00 PM – 11:00 PM',
+    orderedAt: 'Today 9:25 PM',
+    paymentMode: 'UPI (PhonePe)',
+    itemsList: [
+      '2x Smoky Hummus & Crispy Falafel Pita Wrap Halves',
+      '1x Rosemary Baked Potato Wedges',
+      '1x Peach Iced Tea Bottle'
+    ]
+  },
+  {
+    id: 'ORD-2617',
+    consumerId: 'user-07',
+    consumerName: 'Sneha Kapoor (AU-2024-AI093)',
+    consumerEmail: 'sneha.kapoor@s.amity.edu',
+    merchantId: 'merch-12',
+    merchantName: 'Sector-125 Artisan Boulangerie & Deli',
+    campusId: 'amity-noida',
+    bagId: 'bag-noi-01',
+    bagTitle: 'French Fruit Tart, Brioche & Baguette Night Bag',
+    listingType: 'NIGHT_SURPLUS_BAG',
+    expiryDate: '24h Shelf-life',
+    mfgDate: 'Today 2:30 PM',
+    originalPrice: 600,
+    paidPrice: 189,
+    savedAmount: 411,
+    co2SavedKg: 2.3,
+    foodRescuedKg: 0.9,
+    pin: '1548',
+    qrPayload: 'SAVEBITE:ORD-2617:NOIDA:PIN1548',
+    status: 'READY_FOR_PICKUP',
+    pickupWindow: '9:15 PM – 10:30 PM',
+    orderedAt: 'Today 9:05 PM',
+    paymentMode: 'UPI (Google Pay)',
+    itemsList: [
+      '1x Classic Parisian Crusty Baguette',
+      '2x Strawberry & Vanilla Custard Tarts',
+      '2x Jalapeno & Cheddar Puff Swirls'
+    ]
+  },
+  {
+    id: 'ORD-2390',
+    consumerId: 'user-07',
+    consumerName: 'Sneha Kapoor (AU-2024-AI093)',
+    consumerEmail: 'sneha.kapoor@s.amity.edu',
+    merchantId: 'merch-13',
+    merchantName: 'BlinkNow Dark Store #19 (Noida 126)',
+    campusId: 'amity-noida',
+    bagId: 'bag-noi-02',
+    bagTitle: 'Cold-Chain Yogurt, Paneer & Multigrain Bread Crate',
+    listingType: '24_7_EXPIRY_GROCERY',
+    expiryDate: offsetDateString(2),
+    mfgDate: offsetDateString(-5),
+    originalPrice: 520,
+    paidPrice: 179,
+    savedAmount: 341,
+    co2SavedKg: 3.3,
+    foodRescuedKg: 1.4,
+    pin: '6674',
+    qrPayload: 'SAVEBITE:ORD-2390:NOIDA:PIN6674',
+    status: 'COLLECTED',
+    pickupWindow: 'Open 24/7 Pickup',
+    orderedAt: 'Yesterday 5:40 PM',
+    collectedAt: 'Yesterday 6:12 PM',
+    paymentMode: 'UPI (Paytm)',
+    itemsList: [
+      '2x Amul Fresh Malai Paneer Vacuum Pack',
+      '1x Zero-Maida Multigrain Bread',
+      '2x Epigamia Mango Greek Yogurt'
+    ]
+  },
+  {
+    id: 'ORD-2109',
+    consumerId: 'user-08',
+    consumerName: 'Aditya Chauhan (DU-2023-PHY052)',
+    consumerEmail: 'aditya.chauhan@arsd.du.ac.in',
+    merchantId: 'merch-11',
+    merchantName: 'FreshMart Express Dark Store (Moti Bagh)',
+    campusId: 'du-south',
+    bagId: 'bag-dus-02',
+    bagTitle: 'South Campus Breakfast Dairy, Bagel & Butter Box',
+    listingType: '24_7_EXPIRY_GROCERY',
+    expiryDate: offsetDateString(3),
+    mfgDate: offsetDateString(-6),
+    originalPrice: 510,
+    paidPrice: 185,
+    savedAmount: 325,
+    co2SavedKg: 3.1,
+    foodRescuedKg: 1.35,
+    pin: '4829',
+    qrPayload: 'SAVEBITE:ORD-2109:DU-SOUTH:PIN4829',
+    status: 'READY_FOR_PICKUP',
+    pickupWindow: 'Open 24/7 Pickup',
+    orderedAt: 'Today 8:50 PM',
+    paymentMode: 'Cash on Counter Pickup',
+    itemsList: [
+      '2x Amul Lactose Free Milk Cartons',
+      '4x Everything Sesame & Multiseed Bagels',
+      '1x Dlecta Cream Cheese & Herb Spread'
+    ]
   }
 ];
 
 export const GRANT_METRICS = {
-  totalFoodRescuedKg: 1420.5,
-  totalCo2ePreventedKg: 3551.25,
-  totalStudentSavingsINR: 489600,
-  totalMerchantRevenueINR: 275400,
-  partnerStoresOnboarded: 42,
-  mealsRescuedCount: 1680,
-  averageMealPriceINR: 164,
-  universityGrantTargetGoal: 'Seed grant for IoT Cold-Lockers + Campus Micro-Hubs in West UP & Delhi NCR'
+  totalFoodRescuedKg: 1842.5,
+  totalCo2ePreventedKg: 4606.25,
+  totalStudentSavingsINR: 628400,
+  totalMerchantRevenueINR: 358900,
+  partnerStoresOnboarded: 58,
+  mealsRescuedCount: 2140,
+  averageMealPriceINR: 172,
+  universityGrantTargetGoal: 'Seed grant for IoT Cold-Lockers + Campus Micro-Hubs across Delhi NCR & West UP'
 };

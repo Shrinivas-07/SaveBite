@@ -123,6 +123,8 @@ router.post('/products', (req, res) => {
   }
 
   const merchant = merchants.find(m => m.id === merchantId) || merchants[0];
+  const resolvedCampusId = campusId || merchant.campusId;
+  const campus = CAMPUSES.find(c => c.id === resolvedCampusId) || CAMPUSES[0];
   const origP = Number(originalPrice);
   const floorP = Number(floorPrice);
   const qty = Number(quantityAvailable || 3);
@@ -130,12 +132,12 @@ router.post('/products', (req, res) => {
   const newProduct = {
     id: `bag-${Date.now()}`,
     merchantId: merchant.id,
-    campusId: campusId || merchant.campusId,
+    campusId: resolvedCampusId,
     merchantName: merchant.name,
     merchantType: merchant.type,
     merchantAddress: merchant.address,
     distance: '0.3 km',
-    coordinates: [29.0683 + 0.002, 77.7086 + 0.002],
+    coordinates: [campus.coordinates[0] + 0.002, campus.coordinates[1] + 0.002],
     rating: merchant.rating || 4.8,
     reviewsCount: merchant.reviewsCount || 1,
     title,

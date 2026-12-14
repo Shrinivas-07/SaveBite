@@ -3,12 +3,40 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-300;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    touch-action: manipulation;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
   }
 }
 
-/* Custom Scrollbar */
+/* Hide scrollbars cleanly for mobile horizontal filter strips */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile safe-area spacing helpers */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Custom Scrollbar (Desktop) */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -47,4 +75,3 @@
 .pulse-drop {
   animation: pulseGlow 2s infinite ease-in-out;
 }
-

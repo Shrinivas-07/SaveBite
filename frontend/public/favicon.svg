@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <radialGradient id="bgRadial" cx="32%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#0B3B2E" />
+      <stop offset="55%" stop-color="#041914" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    <linearGradient id="outerBorder" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="484" height="484" rx="112" fill="url(#bgRadial)" stroke="url(#outerBorder)" stroke-width="5" />
+  <circle cx="256" cy="240" r="215" fill="url(#ambientGlow)" />
+  <g transform="translate(256 258) scale(1.04) translate(-256 -256)">
+    
+  
+  <defs>
+    <linearGradient id="shieldFill" x1="128" y1="88" x2="384" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B4F3E" />
+      <stop offset="55%" stop-color="#05382B" />
+      <stop offset="100%" stop-color="#021D16" />
+    </linearGradient>
+
+    <linearGradient id="shieldStroke" x1="128" y1="92" x2="384" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A7F3D0" />
+      <stop offset="45%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <linearGradient id="sUpperGrad" x1="172" y1="168" x2="340" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5" />
+      <stop offset="42%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <linearGradient id="leafGrad" x1="294" y1="86" x2="382" y2="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D1FAE5" />
+      <stop offset="50%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <radialGradient id="ambientGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="shieldGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#10B981" flood-opacity="0.26" />
+    </filter>
+    <filter id="sShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#011812" flood-opacity="0.6" />
+    </filter>
+
+    <mask id="shieldLeafCutout">
+      <rect x="0" y="0" width="512" height="512" fill="white" />
+      <path
+        d="M 288 149
+           C 292 103, 333 82, 384 86
+           C 380 104, 374 118, 365 129
+           C 356 124, 347 129, 347 138
+           C 347 144, 353 148, 359 148
+           C 344 157, 323 160, 294 155
+           Z"
+        fill="black"
+        stroke="black"
+        stroke-width="14"
+        stroke-linejoin="round"
+      />
+    </mask>
+  </defs>
+
+
+  <!-- Outer Geometric Shield with Precision Leaf Knockout -->
+  <g filter="url(#shieldGlow)" mask="url(#shieldLeafCutout)">
+    <path
+      d="M 256 102
+         C 286 102, 326 114, 366 132
+         C 380 138, 388 150, 388 166
+         L 388 250
+         C 388 330, 328 386, 266 412
+         C 259 415, 253 415, 246 412
+         C 184 386, 124 330, 124 250
+         L 124 166
+         C 124 150, 132 138, 146 132
+         C 186 114, 226 102, 256 102 Z"
+      fill="url(#shieldFill)"
+      stroke="url(#shieldStroke)"
+      stroke-width="14"
+      stroke-linejoin="round"
+    />
+
+    <!-- Inner Precision Specular Rim -->
+    <path
+      d="M 256 122
+         C 283 122, 319 133, 354 148
+         C 364 152, 369 160, 369 172
+         L 369 248
+         C 369 316, 318 366, 263 390
+         C 258 392, 254 392, 249 390
+         C 194 366, 143 316, 143 248
+         L 143 172
+         C 143 160, 148 152, 158 148
+         C 193 133, 229 122, 256 122 Z"
+      fill="none"
+      stroke="#A7F3D0"
+      stroke-opacity="0.18"
+      stroke-width="2.5"
+    />
+  </g>
+
+  <!-- Crisp Botanical Leaf Crest with Signature Bite Arc -->
+  <g filter="url(#sShadow)">
+    <path
+      d="M 294 146
+         C 298 106, 336 86, 380 90
+         C 377 104, 372 118, 364 128
+         C 356 124, 348 128, 348 136
+         C 348 142, 353 146, 358 146
+         C 344 155, 324 158, 298 153
+         Z"
+      fill="url(#leafGrad)"
+    />
+    <path
+      d="M 307 142 C 325 126, 342 114, 362 103"
+      fill="none"
+      stroke="#032C22"
+      stroke-width="4"
+      stroke-linecap="round"
+      opacity="0.72"
+    />
+  </g>
+
+  <!-- Ultra-Clean Geometric 'S' Monogram -->
+  <g filter="url(#sShadow)">
+    <path
+      d="M 322 174
+         L 234 174
+         C 194 174, 174 196, 174 226
+         C 174 256, 194 274, 232 278
+         L 276 282
+         C 290 284, 296 290, 296 301
+         C 296 312, 288 318, 272 318
+         L 198 318
+         L 180 356
+         L 276 356
+         C 318 356, 338 334, 338 302
+         C 338 270, 316 250, 276 246
+         L 234 242
+         C 220 240, 214 234, 214 224
+         C 214 214, 222 208, 238 208
+         L 304 208
+         Z"
+      fill="url(#sUpperGrad)"
+    />
+  </g>
+
+  </g>
+</svg>

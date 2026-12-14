@@ -1,42 +1,33 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { DEMO_MERCHANTS } from '../../data/mockData';
 import { formatINR, calculateDynamicPrice } from '../../utils/pricingEngine';
 import CreateSurpriseBagModal from './CreateSurpriseBagModal';
 import MerchantLoginModal from './MerchantLoginModal';
-import { 
-  Store, 
-  QrCode, 
-  CheckCircle2, 
-  TrendingUp, 
-  Plus, 
-  AlertCircle, 
-  Clock, 
-  ShieldCheck, 
-  Flame, 
-  Leaf, 
-  Sparkles,
-  Search,
+import UserAvatar from '../UserAvatar';
+import {
+  Store,
+  CheckCircle2,
+  TrendingUp,
+  Plus,
+  AlertCircle,
+  Leaf,
   ScanLine,
-  Mail,
-  Building2,
   Users,
-  Calendar,
   Package,
-  ReceiptText,
-  UserCheck
+  ReceiptText
 } from 'lucide-react';
 
 export default function MerchantDashboard() {
-  const { 
-    currentCampus, 
+  const {
     currentMerchant,
     setIsMerchantLoginModalOpen,
     merchantOrders,
     merchantPendingPickups,
     merchantCollectedOrders,
     merchantBags,
-    verifyOrder, 
-    simulatedTime 
+    verifyOrder,
+    simulatedTime
   } = useApp();
 
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -64,46 +55,47 @@ export default function MerchantDashboard() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
-      
-      {/* Merchant Header Bar with Account Switcher */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <img
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-fade-in">
+
+      {/* Merchant Header Bar */}
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+          <UserAvatar
             src={currentMerchant.avatar}
-            alt={currentMerchant.name}
-            className="w-16 h-16 rounded-2xl object-cover border-2 border-amber-500/40 shadow-lg shrink-0"
+            name={currentMerchant.name}
+            className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border-2 border-amber-500/40 shadow-lg"
+            fallbackClass="bg-amber-500/20 text-amber-300 border-amber-500/40"
           />
-          <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
-              <Store className="w-4 h-4" />
-              <span>Merchant Partner Operations Hub</span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
+              <Store className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>Merchant Operations Hub</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white">
+            <h1 className="text-lg sm:text-2xl font-black text-white leading-tight">
               {currentMerchant.name}
             </h1>
-            <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-400 mt-1">
-              <span className="font-mono text-amber-400 font-semibold">{currentMerchant.email}</span>
-              <span>•</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-slate-400 mt-1">
+              <span className="font-mono text-amber-400 font-semibold break-all">{currentMerchant.email}</span>
+              <span className="hidden sm:inline">•</span>
               <span className="text-emerald-400 font-mono">FSSAI #{currentMerchant.fssai}</span>
-              <span>•</span>
+              <span className="hidden sm:inline">•</span>
               <span>{currentMerchant.campusName.split(',')[0]}</span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
           <button
             onClick={() => setIsMerchantLoginModalOpen(true)}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition-colors"
+            className="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
           >
             <Users className="w-4 h-4 text-amber-400" />
-            <span>Switch Business (5 Demo)</span>
+            <span>Switch ({DEMO_MERCHANTS.length} Demo)</span>
           </button>
 
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-xl shadow-amber-500/20 flex items-center gap-1.5 transition-all active:scale-[0.98]"
+            className="flex-1 sm:flex-none py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-xl shadow-amber-500/20 flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] whitespace-nowrap"
           >
             <Plus className="w-4 h-4 stroke-[3]" />
             <span>Post New Item</span>
@@ -111,92 +103,90 @@ export default function MerchantDashboard() {
         </div>
       </div>
 
-      {/* KPI Metrics Cards (Scoped to Current Merchant) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Serviced Net Revenue</span>
-          <div className="text-2xl font-mono font-black text-amber-400 mt-1">
+      {/* KPI Metrics Cards (2x2 on Mobile, 4x1 on Desktop) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Net Revenue</span>
+          <div className="text-lg sm:text-2xl font-mono font-black text-amber-400 mt-1">
             {formatINR(tonightRevenue + (currentMerchant.totalRevenueSalvagedINR || 0))}
           </div>
           <div className="text-[10px] text-emerald-400 mt-1 flex items-center gap-1 font-medium">
-            <TrendingUp className="w-3 h-3" />
-            <span>Net 82% direct bank disbursement</span>
+            <TrendingUp className="w-3 h-3 shrink-0" />
+            <span>82% direct bank payout</span>
           </div>
         </div>
 
-        <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Orders Serviced</span>
-          <div className="text-2xl font-mono font-black text-emerald-400 mt-1">
-            {merchantCollectedOrders.length + (currentMerchant.totalBagsRescued || 0)} Orders
+        <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Orders Serviced</span>
+          <div className="text-lg sm:text-2xl font-mono font-black text-emerald-400 mt-1">
+            {merchantCollectedOrders.length + (currentMerchant.totalBagsRescued || 0)}
           </div>
           <div className="text-[10px] text-slate-400 mt-1">
-            Customer Rating: {currentMerchant.rating} / 5.0 ⭐
+            Rating: {currentMerchant.rating} / 5.0 ⭐
           </div>
         </div>
 
-        <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Food Rescued From Trash</span>
-          <div className="text-2xl font-mono font-black text-teal-300 mt-1">
+        <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Food Rescued</span>
+          <div className="text-lg sm:text-2xl font-mono font-black text-teal-300 mt-1">
             {(parseFloat(tonightWasteDivertedKg) + (currentMerchant.wasteDivertedKg || 0)).toFixed(1)} kg
           </div>
           <div className="text-[10px] text-teal-400 mt-1 flex items-center gap-1">
-            <Leaf className="w-3 h-3" />
-            <span>Landfill avoidance compliance verified</span>
+            <Leaf className="w-3 h-3 shrink-0" />
+            <span>Landfill diversion verified</span>
           </div>
         </div>
 
-        <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Active Listings</span>
-          <div className="text-2xl font-mono font-black text-white mt-1">
-            {merchantBags.length} Products
+        <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-800">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Active Listings</span>
+          <div className="text-lg sm:text-2xl font-mono font-black text-white mt-1">
+            {merchantBags.length} Live
           </div>
           <div className="text-[10px] text-amber-400 mt-1 font-mono">
-            {merchantPendingPickups.length} pickups pending at counter
+            {merchantPendingPickups.length} pickups pending
           </div>
         </div>
       </div>
 
-      {/* Main Grid: Pickup Verification Station & Listings / Order History */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* Left Column (1 Col): Pickup Verification Station */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col justify-between">
+      {/* Main Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+
+        {/* Counter Verification Station */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-400">
+              <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-400 shrink-0">
                 <ScanLine className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">Counter Verification Station</h3>
-                <p className="text-xs text-slate-400">Verify customer's 4-digit PIN or Order ID</p>
+                <h3 className="text-sm sm:text-base font-bold text-white">Counter Verification</h3>
+                <p className="text-xs text-slate-400">Enter 4-digit PIN or Order ID</p>
               </div>
             </div>
 
-            {/* Input Form */}
             <form onSubmit={handleVerify} className="space-y-3 mt-4">
               <div>
                 <label className="text-xs font-semibold text-slate-300 block mb-1">
-                  Enter Customer PIN (e.g. 8421)
+                  Customer PIN (e.g. 8421)
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     value={verificationInput}
                     onChange={(e) => setVerificationInput(e.target.value)}
-                    placeholder="e.g. 8421 or ORD-7819"
-                    className="flex-1 px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm font-mono text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 uppercase"
+                    placeholder="8421 or ORD-7819"
+                    className="flex-1 min-w-0 px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm font-mono text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 uppercase"
                   />
                   <button
                     type="submit"
                     className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 transition-colors"
                   >
-                    Verify Pass
+                    Verify
                   </button>
                 </div>
               </div>
             </form>
 
-            {/* Verification Result Toast */}
             {verificationResult && (
               <div className={`mt-3 p-3 rounded-xl text-xs border animate-fade-in ${
                 verificationResult.success
@@ -206,12 +196,12 @@ export default function MerchantDashboard() {
                 <div className="font-bold flex items-center gap-1.5">
                   {verificationResult.success ? (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>Order #{verificationResult.order?.id} Verified!</span>
                     </>
                   ) : (
                     <>
-                      <AlertCircle className="w-4 h-4 text-red-400" />
+                      <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
                       <span>Verification Notice</span>
                     </>
                   )}
@@ -220,7 +210,6 @@ export default function MerchantDashboard() {
               </div>
             )}
 
-            {/* Pending Pickups Queue for THIS Merchant */}
             <div className="mt-5 pt-4 border-t border-slate-800">
               <div className="flex items-center justify-between text-xs mb-2">
                 <span className="font-bold text-slate-300">Awaiting Customer Pickup</span>
@@ -230,7 +219,7 @@ export default function MerchantDashboard() {
               </div>
 
               {merchantPendingPickups.length === 0 ? (
-                <div className="text-center py-6 text-slate-500 text-xs bg-slate-950 rounded-xl border border-slate-800/80">
+                <div className="text-center py-6 text-slate-500 text-xs bg-slate-950 rounded-xl border border-slate-800/80 px-3">
                   No pickups waiting right now for {currentMerchant.name}.
                 </div>
               ) : (
@@ -238,12 +227,12 @@ export default function MerchantDashboard() {
                   {merchantPendingPickups.map(order => (
                     <div
                       key={order.id}
-                      className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2"
+                      className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2.5"
                     >
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="font-mono text-xs font-bold text-white">{order.id}</div>
-                        <div className="text-[11px] text-slate-300 font-medium truncate max-w-[170px]">{order.bagTitle}</div>
-                        <div className="text-[10px] text-slate-400">Customer: {order.consumerName}</div>
+                        <div className="text-[11px] text-slate-300 font-medium truncate">{order.bagTitle}</div>
+                        <div className="text-[10px] text-slate-400 truncate">Customer: {order.consumerName}</div>
                         <div className="text-[10px] text-emerald-400 font-mono font-bold mt-0.5">
                           PIN: {order.pin}
                         </div>
@@ -251,9 +240,9 @@ export default function MerchantDashboard() {
 
                       <button
                         onClick={() => handleQuickVerify(order.pin)}
-                        className="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-bold text-[11px] transition-colors border border-emerald-500/40"
+                        className="px-2.5 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-bold text-[11px] transition-colors border border-emerald-500/40 shrink-0"
                       >
-                        1-Click Handover
+                        Handover
                       </button>
                     </div>
                   ))}
@@ -267,15 +256,14 @@ export default function MerchantDashboard() {
           </div>
         </div>
 
-        {/* Right Columns (2 Cols): Active Inventory OR Serviced Order History */}
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col">
-          
-          {/* Tabs */}
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-            <div className="flex items-center gap-2">
+        {/* Active Inventory OR Serviced Order History */}
+        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col">
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+            <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
               <button
                 onClick={() => setActiveTab('inventory')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                   activeTab === 'inventory'
                     ? 'bg-amber-500 text-slate-950 shadow-md font-extrabold'
                     : 'text-slate-400 hover:text-white bg-slate-950 border border-slate-800'
@@ -286,13 +274,13 @@ export default function MerchantDashboard() {
 
               <button
                 onClick={() => setActiveTab('history')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                   activeTab === 'history'
                     ? 'bg-amber-500 text-slate-950 shadow-md font-extrabold'
                     : 'text-slate-400 hover:text-white bg-slate-950 border border-slate-800'
                 }`}
               >
-                Serviced Order History ({merchantOrders.length})
+                Order History ({merchantOrders.length})
               </button>
             </div>
 
@@ -301,7 +289,6 @@ export default function MerchantDashboard() {
             </span>
           </div>
 
-          {/* TAB 1: ACTIVE INVENTORY FOR THIS MERCHANT */}
           {activeTab === 'inventory' && (
             <div className="space-y-3 flex-1 overflow-y-auto">
               {merchantBags.length === 0 ? (
@@ -310,7 +297,7 @@ export default function MerchantDashboard() {
                   <p className="text-xs font-semibold text-slate-400">No active products listed for this store.</p>
                   <button
                     onClick={() => setIsCreateModalOpen(true)}
-                    className="mt-3 px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs"
+                    className="mt-3 px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs"
                   >
                     Post First Surplus Item
                   </button>
@@ -321,35 +308,32 @@ export default function MerchantDashboard() {
                   return (
                     <div
                       key={bag.id}
-                      className="bg-slate-950 p-4 rounded-2xl border border-slate-800/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                      className="bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-800/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start sm:items-center gap-3 min-w-0">
                         <img
                           src={bag.image}
                           alt={bag.title}
                           className="w-14 h-14 rounded-xl object-cover shrink-0"
                         />
-                        <div>
-                          <div className="flex items-center gap-2">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-[10px] uppercase font-bold text-amber-400">{bag.category}</span>
-                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700 text-slate-300">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
                               {bag.listingType === '24_7_EXPIRY_GROCERY' ? '⚡ 24/7 Expiry' : '🌙 Night Deal'}
                             </span>
-                            <span className="text-[10px] text-slate-500">• {bag.pickupWindow}</span>
                           </div>
                           <h4 className="text-sm font-bold text-white mt-0.5">{bag.title}</h4>
-                          <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-1">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400 mt-1">
                             <span className="font-mono text-emerald-400 font-semibold">EXP: {bag.expiryDate}</span>
                             <span>•</span>
                             <span className="text-slate-500 font-mono">MFG: {bag.mfgDate}</span>
-                            <span>•</span>
-                            <span className="text-slate-400">({bag.itemsExpected?.length || 0} items)</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800">
-                        <div className="text-right">
+                      <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800 shrink-0">
+                        <div className="sm:text-right">
                           <div className="text-sm font-mono font-extrabold text-white">
                             {formatINR(priceInfo.currentPrice)}
                           </div>
@@ -370,7 +354,6 @@ export default function MerchantDashboard() {
             </div>
           )}
 
-          {/* TAB 2: COMPLETE ORDER HISTORY SERVICED BY THIS MERCHANT */}
           {activeTab === 'history' && (
             <div className="space-y-3 flex-1 overflow-y-auto">
               {merchantOrders.length === 0 ? (
@@ -386,45 +369,44 @@ export default function MerchantDashboard() {
                   return (
                     <div
                       key={order.id}
-                      className="bg-slate-950 p-4 rounded-2xl border border-slate-800/90 text-xs space-y-2"
+                      className="bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-800/90 text-xs space-y-2"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <div className="flex items-center gap-2">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-mono text-xs font-bold text-white">{order.id}</span>
                             <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               isCollected
                                 ? 'bg-slate-800 text-emerald-400 border border-emerald-500/30'
                                 : 'bg-amber-500/15 text-amber-300 border border-amber-500/30 animate-pulse'
                             }`}>
-                              {isCollected ? `HANDED OVER at ${order.collectedAt || 'Counter'}` : 'WAITING FOR PICKUP'}
+                              {isCollected ? `HANDED OVER (${order.collectedAt || 'Counter'})` : 'WAITING PICKUP'}
                             </span>
                           </div>
 
                           <h4 className="text-sm font-bold text-white mt-1">{order.bagTitle}</h4>
-                          <p className="text-slate-400 text-xs mt-0.5">
-                            Customer: <strong className="text-slate-200">{order.consumerName}</strong> ({order.consumerEmail})
+                          <p className="text-slate-400 text-xs mt-0.5 break-all">
+                            Customer: <strong className="text-slate-200">{order.consumerName}</strong>
                           </p>
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="text-[10px] text-slate-500 uppercase font-semibold">Store Net Payout</span>
+                          <span className="text-[10px] text-slate-500 uppercase font-semibold">Net Payout</span>
                           <div className="text-base font-mono font-black text-amber-400 mt-0.5">
                             {formatINR(merchantPayout)}
                           </div>
-                          <span className="text-[10px] text-slate-400 font-mono">(Customer paid {formatINR(order.paidPrice)})</span>
+                          <span className="text-[10px] text-slate-400 font-mono">({formatINR(order.paidPrice)})</span>
                         </div>
                       </div>
 
-                      {/* Items list */}
                       <div className="p-2 bg-slate-900 rounded-xl text-[11px] text-slate-300">
                         <span className="font-bold text-slate-400">Included: </span>
                         <span>{(order.itemsList || []).join(' • ')}</span>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
                         <span>Payment: {order.paymentMode || 'UPI Instant'}</span>
-                        <span className="font-mono text-emerald-400 font-bold">Verification PIN: {order.pin}</span>
+                        <span className="font-mono text-emerald-400 font-bold">PIN: {order.pin}</span>
                       </div>
                     </div>
                   );

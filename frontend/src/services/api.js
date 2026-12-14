@@ -1,99 +1,80 @@
 /**
  * SaveBite API Client
- * Seamlessly interfaces with the Express backend, with automatic fallback
- * to local state when running offline or standalone.
+ * Seamlessly interfaces with the Express backend, with fast timeout and
+ * automatic fallback to local state when running offline or standalone.
  */
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
 
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 3500) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return null;
+    }
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export const api = {
   async getHealth() {
-    try {
-      const res = await fetch(`${API_BASE}/api/health`);
-      return await res.json();
-    } catch (e) {
-      return { status: 'offline', error: e.message };
-    }
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/health`);
+    return data || { status: 'offline' };
   },
 
   async getCampuses() {
-    try {
-      const res = await fetch(`${API_BASE}/api/campuses`);
-      const data = await res.json();
-      return data.success ? data.data : null;
-    } catch {
-      return null;
-    }
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/campuses`);
+    return data?.success ? data.data : null;
   },
 
   async getProducts(params = {}) {
-    try {
-      const query = new URLSearchParams(params).toString();
-      const res = await fetch(`${API_BASE}/api/products?${query}`);
-      const data = await res.json();
-      return data.success ? data.data : null;
-    } catch {
-      return null;
-    }
+    const query = new URLSearchParams(params).toString();
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/products?${query}`);
+    return data?.success ? data.data : null;
   },
 
   async createProduct(productData) {
-    try {
-      const res = await fetch(`${API_BASE}/api/products`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(productData)
-      });
-      return await res.json();
-    } catch (e) {
-      return { success: false, error: e.message };
-    }
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/products`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(productData)
+    });
+    return data || { success: false, offline: true };
   },
 
   async getOrders(params = {}) {
-    try {
-      const query = new URLSearchParams(params).toString();
-      const res = await fetch(`${API_BASE}/api/orders?${query}`);
-      const data = await res.json();
-      return data.success ? data.data : null;
-    } catch {
-      return null;
-    }
+    const query = new URLSearchParams(params).toString();
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/orders?${query}`);
+    return data?.success ? data.data : null;
   },
 
   async createOrder(orderPayload) {
-    try {
-      const res = await fetch(`${API_BASE}/api/orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderPayload)
-      });
-      return await res.json();
-    } catch (e) {
-      return { success: false, error: e.message };
-    }
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderPayload)
+    });
+    return data || { success: false, offline: true };
   },
 
   async verifyOrder(verifyPayload) {
-    try {
-      const res = await fetch(`${API_BASE}/api/orders/verify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(verifyPayload)
-      });
-      return await res.json();
-    } catch (e) {
-      return { success: false, error: e.message };
-    }
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/orders/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(verifyPayload)
+    });
+    return data || { success: false, offline: true };
   },
 
   async getEsgMetrics() {
-    try {
-      const res = await fetch(`${API_BASE}/api/esg`);
-      const data = await res.json();
-      return data.success ? data.data : null;
-    } catch {
-      return null;
-    }
+    const data = await fetchJsonWithTimeout(`${API_BASE}/api/esg`);
+    return data?.success ? data.data : null;
   }
 };

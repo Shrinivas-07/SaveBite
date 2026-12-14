@@ -97,6 +97,8 @@ export function AppProvider({ children }) {
     }, 4500);
   };
 
+  const dismissToast = () => setNotification(null);
+
   // Switch Consumer Profile
   const loginConsumer = (consumerId) => {
     const found = DEMO_CONSUMERS.find(c => c.id === consumerId);
@@ -412,6 +414,7 @@ export function AppProvider({ children }) {
         setActivePickupPass,
         notification,
         showToast,
+        dismissToast,
         reserveBag,
         verifyOrder,
         addMerchantBag,

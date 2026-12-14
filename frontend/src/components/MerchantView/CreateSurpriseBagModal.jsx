@@ -153,8 +153,8 @@ export default function CreateSurpriseBagModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-2xl bg-slate-900 border-t sm:border border-slate-800 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         
         {/* Header */}
         <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900">
@@ -176,14 +176,14 @@ export default function CreateSurpriseBagModal({ isOpen, onClose }) {
         </div>
 
         {/* Scrollable Form */}
-        <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-5">
-          
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5">
+
           {/* Market Target Mode Switcher */}
           <div>
             <label className="text-xs font-bold text-slate-300 block mb-2">
               Select Market Type:
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -276,6 +276,7 @@ export default function CreateSurpriseBagModal({ isOpen, onClose }) {
                 <option value="Artisan Breads">Artisan Breads</option>
                 <option value="Cafe Meals">Cafe Meals</option>
                 <option value="Fine Pastries">Fine Pastries</option>
+                <option value="Healthy & Beverages">Healthy &amp; Beverages</option>
               </select>
             </div>
           </div>
@@ -372,7 +373,7 @@ export default function CreateSurpriseBagModal({ isOpen, onClose }) {
                 value={newItemQty}
                 onChange={(e) => setNewItemQty(e.target.value)}
                 placeholder="Qty (e.g. 2 pcs)"
-                className="w-24 px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full sm:w-24 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-emerald-500"
               />
               <button
                 type="button"
@@ -386,7 +387,7 @@ export default function CreateSurpriseBagModal({ isOpen, onClose }) {
           </div>
 
           {/* Pricing & Stock */}
-          <div className="grid grid-cols-3 gap-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-950 p-4 rounded-2xl border border-slate-800">
             <div>
               <label className="text-[11px] font-semibold text-slate-400 block mb-1">
                 Original MRP (₹)

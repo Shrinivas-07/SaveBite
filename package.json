@@ -13,6 +13,8 @@
     "dev:backend": "npm --prefix backend run dev",
     "build:frontend": "npm --prefix frontend run build",
     "build": "npm --prefix frontend run build",
+    "android:sync": "npm --prefix frontend run build && npm --prefix frontend run cap:sync",
+    "android:apk": "cd frontend\\android && gradlew.bat assembleRelease",
     "start": "npm --prefix backend start"
   },
   "keywords": [

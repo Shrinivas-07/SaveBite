@@ -20,13 +20,13 @@ import {
 } from 'lucide-react';
 
 export default function GrantImpactDashboard() {
-  const { currentCampus, esgMetrics, orders } = useApp();
+  const { currentCampus, esgMetrics } = useApp();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 animate-fade-in">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8 animate-fade-in">
       
       {/* Header Banner */}
-      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-purple-950/80 via-slate-900 to-slate-950 border border-purple-500/30 shadow-2xl relative overflow-hidden">
+      <div className="rounded-2xl sm:rounded-3xl p-4 sm:p-8 bg-gradient-to-r from-purple-950/80 via-slate-900 to-slate-950 border border-purple-500/30 shadow-2xl relative overflow-hidden">
         <div className="max-w-3xl relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold uppercase tracking-wider mb-3">
             <Award className="w-3.5 h-3.5" />
@@ -48,67 +48,67 @@ export default function GrantImpactDashboard() {
 
       {/* Live ESG Telemetry Grid */}
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <Leaf className="w-5 h-5 text-emerald-400" />
-            <h2 className="text-lg font-extrabold text-white">Live ESG & Climate Impact Telemetry</h2>
+            <Leaf className="w-5 h-5 text-emerald-400 shrink-0" />
+            <h2 className="text-base sm:text-lg font-extrabold text-white">Live ESG &amp; Climate Impact Telemetry</h2>
           </div>
-          <span className="text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+          <span className="text-[11px] sm:text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 self-start sm:self-auto">
             UNEP / IPCC Verified Benchmark (2.5x Factor)
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          
-          <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase text-slate-400">Food Rescued</span>
-              <span className="p-2 rounded-xl bg-emerald-500/15 text-emerald-400">🥗</span>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+
+          <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-lg">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10px] sm:text-xs font-bold uppercase text-slate-400">Food Rescued</span>
+              <span className="p-1.5 sm:p-2 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs sm:text-base">🥗</span>
             </div>
-            <div className="text-3xl font-mono font-black text-white mt-3">
-              {esgMetrics.totalFoodRescuedKg.toLocaleString()} <span className="text-sm font-sans font-semibold text-emerald-400">kg</span>
+            <div className="text-xl sm:text-3xl font-mono font-black text-white mt-2 sm:mt-3">
+              {esgMetrics.totalFoodRescuedKg.toLocaleString()} <span className="text-xs sm:text-sm font-sans font-semibold text-emerald-400">kg</span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-2">
-              Diverted directly from municipal landfills in Meerut & Delhi.
+            <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2">
+              Diverted from municipal landfills in Meerut &amp; Delhi NCR.
             </p>
           </div>
 
-          <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase text-slate-400">CO₂e GHG Prevented</span>
-              <span className="p-2 rounded-xl bg-teal-500/15 text-teal-400">🌿</span>
+          <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-lg">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10px] sm:text-xs font-bold uppercase text-slate-400">CO₂e Prevented</span>
+              <span className="p-1.5 sm:p-2 rounded-xl bg-teal-500/15 text-teal-400 text-xs sm:text-base">🌿</span>
             </div>
-            <div className="text-3xl font-mono font-black text-white mt-3">
-              {esgMetrics.totalCo2ePreventedKg.toLocaleString()} <span className="text-sm font-sans font-semibold text-teal-400">kg CO₂e</span>
+            <div className="text-xl sm:text-3xl font-mono font-black text-white mt-2 sm:mt-3">
+              {esgMetrics.totalCo2ePreventedKg.toLocaleString()} <span className="text-xs sm:text-sm font-sans font-semibold text-teal-400">kg</span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-2">
-              Equivalent to taking ~{esgMetrics.carKmEquivalent.toLocaleString()} km of passenger car travel off roads.
+            <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2">
+              Equal to ~{esgMetrics.carKmEquivalent.toLocaleString()} km of car travel avoided.
             </p>
           </div>
 
-          <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase text-slate-400">Student Budget Saved</span>
-              <span className="p-2 rounded-xl bg-amber-500/15 text-amber-400">💰</span>
+          <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-lg">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10px] sm:text-xs font-bold uppercase text-slate-400">Student Saved</span>
+              <span className="p-1.5 sm:p-2 rounded-xl bg-amber-500/15 text-amber-400 text-xs sm:text-base">💰</span>
             </div>
-            <div className="text-3xl font-mono font-black text-white mt-3">
+            <div className="text-xl sm:text-3xl font-mono font-black text-white mt-2 sm:mt-3 truncate">
               {formatINR(esgMetrics.totalStudentSavingsINR)}
             </div>
-            <p className="text-[11px] text-slate-400 mt-2">
-              Direct cash retention in student pockets via 50%–75% price markdown.
+            <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2">
+              Cash retained via 50%–75% markdown deals.
             </p>
           </div>
 
-          <div className="bg-slate-900 p-5 rounded-3xl border border-slate-800 shadow-lg">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase text-slate-400">Water Footprint Saved</span>
-              <span className="p-2 rounded-xl bg-blue-500/15 text-blue-400">💧</span>
+          <div className="bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-lg">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10px] sm:text-xs font-bold uppercase text-slate-400">Water Saved</span>
+              <span className="p-1.5 sm:p-2 rounded-xl bg-blue-500/15 text-blue-400 text-xs sm:text-base">💧</span>
             </div>
-            <div className="text-3xl font-mono font-black text-white mt-3">
-              {(esgMetrics.waterSavedLiters / 1000).toFixed(1)} <span className="text-sm font-sans font-semibold text-blue-400">kL</span>
+            <div className="text-xl sm:text-3xl font-mono font-black text-white mt-2 sm:mt-3">
+              {(esgMetrics.waterSavedLiters / 1000).toFixed(1)} <span className="text-xs sm:text-sm font-sans font-semibold text-blue-400">kL</span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-2">
-              Embodied agricultural and dairy water preserved from waste.
+            <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2">
+              Embodied agricultural &amp; dairy water preserved.
             </p>
           </div>
 
@@ -193,13 +193,13 @@ export default function GrantImpactDashboard() {
       </div>
 
       {/* Grant Budget Allocation Plan */}
-      <div className="bg-slate-900 p-6 rounded-3xl border border-slate-800">
-        <div className="flex items-center justify-between mb-4">
+      <div className="bg-slate-900 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <DollarSign className="w-5 h-5 text-emerald-400" />
-            <h3 className="text-base font-bold text-white">University Grant Budget Utilization Roadmap (₹25,00,000 Seed Grant)</h3>
+            <DollarSign className="w-5 h-5 text-emerald-400 shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold text-white">University Grant Budget Utilization Roadmap (₹25,00,000 Seed Grant)</h3>
           </div>
-          <span className="text-xs font-mono text-purple-400 font-bold">Phase 1: Campus Launch</span>
+          <span className="text-xs font-mono text-purple-400 font-bold shrink-0">Phase 1: Campus Launch</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
